@@ -124,11 +124,11 @@ export default function ImageUpload({
   return (
     <div className="w-full space-y-2">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-bold text-secondary-800">
+        <label className="block text-xs font-bold text-secondary-800 dark:text-slate-200">
           {label} {required && <span className="text-red-500">*</span>}
         </label>
         {value && !isUploading && (
-          <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" /> Saved
           </span>
         )}
@@ -142,10 +142,10 @@ export default function ImageUpload({
         onDrop={handleDrop}
         className={`group relative overflow-hidden rounded-2xl border-2 transition-all cursor-pointer ${aspectClass} ${
           isDragging
-            ? "border-primary-500 bg-primary-50/50 scale-[0.99]"
+            ? "border-primary-500 bg-primary-50/50 dark:bg-primary-500/15 scale-[0.99]"
             : value
-            ? "border-secondary-200 bg-secondary-900"
-            : "border-dashed border-secondary-300 bg-secondary-50/60 hover:border-primary-500 hover:bg-primary-50/30"
+            ? "border-secondary-200 dark:border-slate-700 bg-secondary-900"
+            : "border-dashed border-secondary-300 dark:border-slate-700 bg-secondary-50/60 dark:bg-slate-800/60 hover:border-primary-500 hover:bg-primary-50/30 dark:hover:bg-primary-500/10"
         }`}
       >
         <input
@@ -172,14 +172,14 @@ export default function ImageUpload({
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
-                className="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-secondary-950 font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+                className="px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-900 text-secondary-950 dark:text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-primary-600" /> Replace Image
+                <RefreshCw className="w-3.5 h-3.5 text-primary-600 dark:text-primary-400" /> Replace Image
               </button>
               <button
                 type="button"
                 onClick={handleRemove}
-                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" /> Remove
               </button>
@@ -190,15 +190,15 @@ export default function ImageUpload({
           <div className="flex flex-col items-center justify-center w-full h-full p-6 text-center">
             <div
               className={`p-3.5 rounded-2xl mb-3 transition-colors ${
-                isDragging ? "bg-primary-500 text-secondary-950" : "bg-white text-primary-600 shadow-sm border border-secondary-200"
+                isDragging ? "bg-primary-500 text-secondary-950" : "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm border border-secondary-200 dark:border-slate-700"
               }`}
             >
               <UploadCloud className="w-6 h-6" />
             </div>
-            <p className="text-xs font-bold text-secondary-900 mb-1">
+            <p className="text-xs font-bold text-secondary-900 dark:text-slate-100 mb-1">
               {isDragging ? "Drop file here" : "Click to select file or drag here"}
             </p>
-            <p className="text-[11px] text-secondary-500 max-w-xs">{helperText}</p>
+            <p className="text-[11px] text-secondary-500 dark:text-slate-400 max-w-xs">{helperText}</p>
           </div>
         )}
 
@@ -214,7 +214,7 @@ export default function ImageUpload({
 
       {/* Error Message Alert */}
       {errorMessage && (
-        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs">
           <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
           <span>{errorMessage}</span>
         </div>

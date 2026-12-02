@@ -366,7 +366,7 @@ export function TravelResourcesInteractive() {
                         <BookOpen className="h-3.5 w-3.5 text-primary-600 dark:text-primary-400" />
                         <span>Field Guide</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 dark:bg-primary-500/10 border border-primary-300/80 dark:border-primary-500/30 text-primary-800 dark:text-primary-300 text-xs font-bold transition-all group-hover:bg-primary-500 group-hover:border-primary-500 group-hover:text-secondary-950 shadow-2xs">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 dark:bg-primary-500/10 border border-primary-300/80 dark:border-primary-500/30 text-primary-800 dark:text-primary-300 text-xs font-bold transition-all group-hover:bg-primary-500 dark:group-hover:bg-primary-500 group-hover:border-primary-500 dark:group-hover:border-primary-500 group-hover:text-secondary-950 dark:group-hover:text-secondary-950 shadow-2xs">
                         <span>Read Blog</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                       </span>
@@ -408,7 +408,7 @@ export function TravelResourcesInteractive() {
                   type="button"
                   onClick={handleNextTab}
                   disabled={currentIndex === tabsData.length - 1}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-secondary-950 bg-primary-500 hover:bg-primary-400 disabled:opacity-30 disabled:pointer-events-none disabled:bg-secondary-100 disabled:text-secondary-400 transition rounded-none cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-secondary-950 bg-primary-500 hover:bg-primary-400 disabled:opacity-30 disabled:pointer-events-none disabled:bg-secondary-100 dark:disabled:bg-secondary-800 disabled:text-secondary-400 dark:disabled:text-secondary-500 transition rounded-none cursor-pointer shadow-xs"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" />

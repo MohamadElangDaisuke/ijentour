@@ -48,7 +48,7 @@ export default function BookingLookupPage() {
   };
 
   return (
-    <div className="bg-secondary-50 text-secondary-950 min-h-screen pb-24">
+    <div className="bg-secondary-50 dark:bg-secondary-950 text-secondary-950 dark:text-white min-h-screen pb-24">
       {/* HERO */}
       <section className="relative h-[35vh] min-h-64 flex items-center justify-center text-center">
         <div
@@ -70,10 +70,10 @@ export default function BookingLookupPage() {
 
       {/* SEARCH BOX */}
       <div className="max-w-2xl mx-auto px-4 -mt-8 relative z-20">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-secondary-200">
+        <div className="bg-white dark:bg-secondary-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-secondary-200 dark:border-secondary-800">
           <form onSubmit={handleLookup} className="space-y-4">
             <div>
-              <label className="block text-xs font-black text-secondary-950 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-secondary-950 dark:text-secondary-200 uppercase tracking-wider mb-1.5">
                 Official Booking Code <span className="text-red-500">*</span>
               </label>
               <input
@@ -82,12 +82,12 @@ export default function BookingLookupPage() {
                 value={bookingCode}
                 onChange={(e) => setBookingCode(e.target.value.toUpperCase())}
                 placeholder="e.g. IJN-20260925-B101"
-                className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-2xl text-sm font-mono font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-2xl text-sm font-mono font-bold uppercase tracking-wider text-secondary-950 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-secondary-950 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-secondary-950 dark:text-secondary-200 uppercase tracking-wider mb-1.5">
                 Verification (Email or WhatsApp Number) <span className="text-red-500">*</span>
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -97,7 +97,7 @@ export default function BookingLookupPage() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="e.g. your.email@example.com or 081234567890"
-                  className="grow px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="grow px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-2xl text-sm font-medium text-secondary-950 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 />
                 <button
                   type="submit"
@@ -112,15 +112,15 @@ export default function BookingLookupPage() {
           </form>
 
           {/* Quick Demo Codes */}
-          <div className="mt-6 pt-4 border-t border-secondary-100 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-secondary-500 font-medium">Sample Demo Codes:</span>
+          <div className="mt-6 pt-4 border-t border-secondary-100 dark:border-secondary-800 flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-secondary-500 dark:text-secondary-400 font-medium">Sample Demo Codes:</span>
             <button
               type="button"
               onClick={() => {
                 setBookingCode("IJN-20260925-B101");
                 setIdentifier("081234567801");
               }}
-              className="px-2.5 py-1 rounded-lg bg-secondary-100 hover:bg-primary-100 font-mono font-bold text-secondary-800 transition cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-secondary-100 dark:bg-secondary-800 hover:bg-primary-100 dark:hover:bg-primary-500/20 font-mono font-bold text-secondary-800 dark:text-secondary-200 transition cursor-pointer"
             >
               IJN-20260925-B101
             </button>
@@ -130,15 +130,15 @@ export default function BookingLookupPage() {
                 setBookingCode("IJN-20260925-C202");
                 setIdentifier("081234567802");
               }}
-              className="px-2.5 py-1 rounded-lg bg-secondary-100 hover:bg-primary-100 font-mono font-bold text-secondary-800 transition cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-secondary-100 dark:bg-secondary-800 hover:bg-primary-100 dark:hover:bg-primary-500/20 font-mono font-bold text-secondary-800 dark:text-secondary-200 transition cursor-pointer"
             >
               IJN-20260925-C202
             </button>
           </div>
 
           {error && (
-            <div className="mt-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+            <div className="mt-4 p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-center gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
               <span>{error}</span>
             </div>
           )}
@@ -151,20 +151,20 @@ export default function BookingLookupPage() {
       {/* NEW RESERVATION CTA WHEN NO SEARCH PERFORMED */}
       {!loading && !booking && (
         <div className="max-w-2xl mx-auto px-4 mt-8">
-          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 border border-secondary-200 text-center space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600">
+          <div className="bg-white/80 dark:bg-secondary-900/90 backdrop-blur-sm rounded-3xl p-6 border border-secondary-200 dark:border-secondary-800 text-center space-y-3">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
               Don't Have a Reservation Yet?
             </span>
-            <h2 className="text-lg font-black text-secondary-950">
+            <h2 className="text-lg font-black text-secondary-950 dark:text-white">
               Begin Your Adventure to the Blue Fire Today
             </h2>
-            <p className="text-xs text-secondary-600 max-w-md mx-auto">
+            <p className="text-xs text-secondary-600 dark:text-secondary-300 max-w-md mx-auto">
               Choose from our midnight hiking adventures, private family tours, or Bali return overland packages.
             </p>
             <div className="pt-2">
               <Link
                 href="/packages"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-secondary-950 hover:bg-primary-500 hover:text-secondary-950 text-white font-bold text-xs transition shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-secondary-950 dark:bg-primary-500 hover:bg-primary-500 dark:hover:bg-primary-400 hover:text-secondary-950 text-white dark:text-secondary-950 font-bold text-xs transition shadow-sm"
               >
                 <span>Explore Tour Packages Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -177,21 +177,21 @@ export default function BookingLookupPage() {
       {/* SEARCH RESULTS */}
       {booking && (
         <div className="max-w-3xl mx-auto px-4 mt-10">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-secondary-200 shadow-md">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-secondary-100 gap-4 mb-6">
+          <div className="bg-white dark:bg-secondary-900 rounded-3xl p-6 sm:p-8 border border-secondary-200 dark:border-secondary-800 shadow-md">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-secondary-100 dark:border-secondary-800 gap-4 mb-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-bold text-secondary-500 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-secondary-500 dark:text-secondary-400 uppercase tracking-wider block">
                     Reservation Details
                   </span>
                   {booking.bookingType === "CUSTOM" && (
-                    <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 font-extrabold text-[10px] uppercase">
+                    <span className="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 font-extrabold text-[10px] uppercase">
                       Custom Expedition
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl font-black text-secondary-950">{booking.packageName}</h3>
-                <span className="text-xs font-mono font-bold text-primary-600 bg-primary-50 px-2.5 py-1 rounded-md inline-block mt-2">
+                <h3 className="text-2xl font-black text-secondary-950 dark:text-white">{booking.packageName}</h3>
+                <span className="text-xs font-mono font-bold text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/15 px-2.5 py-1 rounded-md inline-block mt-2">
                   {booking.bookingCode}
                 </span>
               </div>
@@ -199,12 +199,12 @@ export default function BookingLookupPage() {
                 <span
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black uppercase tracking-wider ${
                     booking.status === "CONFIRMED"
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300"
                       : booking.status === "COMPLETED"
-                      ? "bg-blue-100 text-blue-800"
+                      ? "bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300"
                       : booking.status === "CANCELLED"
-                      ? "bg-red-100 text-red-800"
-                      : "bg-amber-100 text-amber-800"
+                      ? "bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300"
+                      : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
                   }`}
                 >
                   {booking.status === "CONFIRMED" && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -224,21 +224,21 @@ export default function BookingLookupPage() {
               if (!parsed) return null;
 
               return (
-                <div className="mb-6 p-4 rounded-2xl bg-purple-50/60 border border-purple-200/80 text-xs space-y-3">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-purple-900 block">
+                <div className="mb-6 p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/70 text-xs space-y-3">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-purple-900 dark:text-purple-300 block">
                     Customized Itinerary & Logistics
                   </span>
 
                   {parsed.destinations && Array.isArray(parsed.destinations) && (
                     <div>
-                      <span className="text-secondary-500 text-[10px] font-bold block mb-1">
+                      <span className="text-secondary-500 dark:text-secondary-400 text-[10px] font-bold block mb-1">
                         Destinations Included:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {parsed.destinations.map((d: any, idx: number) => (
                           <span
                             key={idx}
-                            className="bg-white border border-purple-200 text-purple-950 font-bold px-2.5 py-1 rounded-lg text-xs"
+                            className="bg-white dark:bg-secondary-900 border border-purple-200 dark:border-purple-800 text-purple-950 dark:text-purple-200 font-bold px-2.5 py-1 rounded-lg text-xs"
                           >
                             📍 {d.name}
                           </span>
@@ -247,29 +247,29 @@ export default function BookingLookupPage() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-purple-200/60">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-purple-200/60 dark:border-purple-800/60">
                     <div>
-                      <span className="text-secondary-500 text-[10px] block">Duration:</span>
-                      <span className="font-bold text-secondary-900">
+                      <span className="text-secondary-500 dark:text-secondary-400 text-[10px] block">Duration:</span>
+                      <span className="font-bold text-secondary-900 dark:text-white">
                         {parsed.durationName || "Not specified"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-secondary-500 text-[10px] block">Transportation:</span>
-                      <span className="font-bold text-secondary-900">
+                      <span className="text-secondary-500 dark:text-secondary-400 text-[10px] block">Transportation:</span>
+                      <span className="font-bold text-secondary-900 dark:text-white">
                         {parsed.transportName || "Not specified"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-secondary-500 text-[10px] block">Tour Guide:</span>
-                      <span className="font-bold text-secondary-900">
+                      <span className="text-secondary-500 dark:text-secondary-400 text-[10px] block">Tour Guide:</span>
+                      <span className="font-bold text-secondary-900 dark:text-white">
                         {parsed.guideName || "Not specified"}
                       </span>
                     </div>
                     {parsed.addonsList && parsed.addonsList.length > 0 && (
                       <div>
-                        <span className="text-secondary-500 text-[10px] block">Add-ons:</span>
-                        <span className="font-bold text-secondary-900">
+                        <span className="text-secondary-500 dark:text-secondary-400 text-[10px] block">Add-ons:</span>
+                        <span className="font-bold text-secondary-900 dark:text-white">
                           {parsed.addonsList.map((a: any) => a.name).join(", ")}
                         </span>
                       </div>
@@ -280,41 +280,41 @@ export default function BookingLookupPage() {
             })()}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-6">
-              <div className="p-4 rounded-2xl bg-secondary-50 space-y-1">
-                <span className="text-secondary-500 block">Customer Name:</span>
-                <p className="font-bold text-secondary-950 text-sm">{booking.customerName}</p>
-                <p className="text-secondary-600">WhatsApp: {booking.whatsappNumber}</p>
+              <div className="p-4 rounded-2xl bg-secondary-50 dark:bg-secondary-800/70 border border-secondary-200/60 dark:border-secondary-700/60 space-y-1">
+                <span className="text-secondary-500 dark:text-secondary-400 block">Customer Name:</span>
+                <p className="font-bold text-secondary-950 dark:text-white text-sm">{booking.customerName}</p>
+                <p className="text-secondary-600 dark:text-secondary-300">WhatsApp: {booking.whatsappNumber}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-secondary-50 space-y-1">
-                <span className="text-secondary-500 block">Departure Date:</span>
-                <p className="font-bold text-secondary-950 text-sm">{booking.departureDate}</p>
-                <p className="text-secondary-600">Participants: {booking.numParticipants} Person(s)</p>
+              <div className="p-4 rounded-2xl bg-secondary-50 dark:bg-secondary-800/70 border border-secondary-200/60 dark:border-secondary-700/60 space-y-1">
+                <span className="text-secondary-500 dark:text-secondary-400 block">Departure Date:</span>
+                <p className="font-bold text-secondary-950 dark:text-white text-sm">{booking.departureDate}</p>
+                <p className="text-secondary-600 dark:text-secondary-300">Participants: {booking.numParticipants} Person(s)</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-secondary-50 space-y-1">
-                <span className="text-secondary-500 block">Pickup Location:</span>
-                <p className="font-bold text-secondary-950 text-sm">{booking.pickupLocation || "Banyuwangi Area"}</p>
+              <div className="p-4 rounded-2xl bg-secondary-50 dark:bg-secondary-800/70 border border-secondary-200/60 dark:border-secondary-700/60 space-y-1">
+                <span className="text-secondary-500 dark:text-secondary-400 block">Pickup Location:</span>
+                <p className="font-bold text-secondary-950 dark:text-white text-sm">{booking.pickupLocation || "Banyuwangi Area"}</p>
               </div>
 
               {booking.bookingType === "CUSTOM" ? (
-                <div className="p-4 rounded-2xl bg-secondary-50 space-y-1">
-                  <span className="text-secondary-500 block">Custom Quote:</span>
-                  <p className="font-bold text-secondary-950 text-sm">
+                <div className="p-4 rounded-2xl bg-secondary-50 dark:bg-secondary-800/70 border border-secondary-200/60 dark:border-secondary-700/60 space-y-1">
+                  <span className="text-secondary-500 dark:text-secondary-400 block">Custom Quote:</span>
+                  <p className="font-bold text-secondary-950 dark:text-white text-sm">
                     Our travel team will contact you with a personalized proposal.
                   </p>
                 </div>
               ) : (
-                <div className="p-4 rounded-2xl bg-secondary-50 space-y-1">
-                  <span className="text-secondary-500 block">Total Tour Price:</span>
-                  <p className="font-black text-primary-600 text-base">
+                <div className="p-4 rounded-2xl bg-secondary-50 dark:bg-secondary-800/70 border border-secondary-200/60 dark:border-secondary-700/60 space-y-1">
+                  <span className="text-secondary-500 dark:text-secondary-400 block">Total Tour Price:</span>
+                  <p className="font-black text-primary-600 dark:text-primary-400 text-base">
                     {formatCurrency(booking.finalPrice || booking.totalPrice)}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-secondary-100 flex flex-col sm:flex-row gap-3 justify-end">
+            <div className="pt-4 border-t border-secondary-100 dark:border-secondary-800 flex flex-col sm:flex-row gap-3 justify-end">
               <a
                 href={getWhatsAppLink(
                   `Hello Ijen Tour Admin! I would like to inquire about my booking with code: *${booking.bookingCode}*. Thank you.`

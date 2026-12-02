@@ -53,22 +53,22 @@ export default function DestinationInspiration() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white py-14 sm:py-18 lg:py-20 text-secondary-950">
+    <section className="relative w-full overflow-hidden bg-white dark:bg-secondary-950 py-14 sm:py-18 lg:py-20 text-secondary-950 dark:text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Heading Section */}
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-secondary-950 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-secondary-950 dark:text-white tracking-tight">
               Get inspired for your next trip
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-secondary-600">
+            <p className="mt-1 text-xs sm:text-sm text-secondary-600 dark:text-secondary-300">
               Explore breathtaking natural landscapes and magical spots across Banyuwangi and surrounding areas.
             </p>
           </div>
           <Link
             href="/destinations"
-            className="hidden sm:inline-flex items-center text-xs sm:text-sm font-bold text-primary-600 hover:text-primary-700 transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center text-xs sm:text-sm font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors shrink-0"
           >
             View all destinations <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
           </Link>
@@ -82,9 +82,9 @@ export default function DestinationInspiration() {
             onClick={() => handleScroll('left')}
             disabled={!canScrollLeft}
             aria-label="Scroll left"
-            className={`absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-secondary-950 shadow-xl transition-all duration-200 cursor-pointer ${
+            className={`absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-700 text-secondary-950 dark:text-white shadow-xl transition-all duration-200 cursor-pointer ${
               canScrollLeft
-                ? 'opacity-100 hover:bg-primary-500 hover:scale-105 active:scale-95'
+                ? 'opacity-100 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 hover:scale-105 active:scale-95'
                 : 'opacity-0 pointer-events-none'
             }`}
           >
@@ -97,9 +97,9 @@ export default function DestinationInspiration() {
             onClick={() => handleScroll('right')}
             disabled={!canScrollRight}
             aria-label="Scroll right"
-            className={`absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-secondary-950 shadow-xl transition-all duration-200 cursor-pointer ${
+            className={`absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-700 text-secondary-950 dark:text-white shadow-xl transition-all duration-200 cursor-pointer ${
               canScrollRight
-                ? 'opacity-100 hover:bg-primary-500 hover:scale-105 active:scale-95'
+                ? 'opacity-100 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 hover:scale-105 active:scale-95'
                 : 'opacity-0 pointer-events-none'
             }`}
           >
@@ -134,7 +134,7 @@ export default function DestinationInspiration() {
 
                   {/* Category Tag Badge */}
                   <div className="absolute left-3.5 top-3.5 z-10">
-                    <span className="inline-block rounded-md bg-white/90 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-secondary-950 shadow-xs">
+                    <span className="inline-block rounded-md bg-white/90 dark:bg-secondary-950/85 dark:border dark:border-white/15 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-secondary-950 dark:text-white shadow-xs">
                       {dest.tag || 'Destination'}
                     </span>
                   </div>
@@ -155,7 +155,7 @@ export default function DestinationInspiration() {
         <div className="mt-4 text-center sm:hidden">
           <Link
             href="/destinations"
-            className="inline-flex items-center text-xs font-bold text-primary-600 hover:text-primary-700"
+            className="inline-flex items-center text-xs font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300"
           >
             View all destinations <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
           </Link>

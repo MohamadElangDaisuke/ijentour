@@ -77,7 +77,7 @@ export function ExploreByInterestSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
         <header className="max-w-md text-center lg:text-left">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary-600">Explore by interest</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary-600 dark:text-primary-400">Explore by interest</p>
           <h2 id="explore-by-interest-heading" className="mt-3 text-3xl font-black tracking-tight text-secondary-950 sm:text-4xl dark:text-white">
             Travel Your Way
           </h2>
@@ -138,7 +138,7 @@ export async function LocalGuidesSection() {
     >
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto mb-8 max-w-4xl text-center sm:mb-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary-600 sm:text-xs">Local knowledge, shared</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary-600 dark:text-primary-400 sm:text-xs">Local knowledge, shared</p>
           <h2 id="local-guides-heading" className="mt-3 text-2xl font-black tracking-tight text-secondary-950 sm:text-3xl lg:text-4xl dark:text-white">
             Meet Our Tour Guides & Field Team
           </h2>
@@ -196,15 +196,15 @@ export function TravelResourcesSection() {
     <section
       id="travel-resources"
       aria-labelledby="travel-resources-heading"
-      className="bg-white px-3.5 py-14 sm:px-8 sm:py-20 lg:py-24 w-full min-w-0 max-w-full overflow-hidden"
+      className="bg-white dark:bg-secondary-900 px-3.5 py-14 sm:px-8 sm:py-20 lg:py-24 w-full min-w-0 max-w-full overflow-hidden"
     >
       <div className="mx-auto max-w-7xl w-full min-w-0 max-w-full">
         <div className="mb-8 sm:mb-10 max-w-3xl w-full min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary-600">Travel planning resources</p>
-          <h2 id="travel-resources-heading" className="mt-3 text-xl font-black tracking-tight text-secondary-950 sm:text-4xl break-words">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary-600 dark:text-primary-400">Travel planning resources</p>
+          <h2 id="travel-resources-heading" className="mt-3 text-xl font-black tracking-tight text-secondary-950 dark:text-white sm:text-4xl break-words">
             Mount Ijen Trekking Guide &amp; Preparation Checklist
           </h2>
-          <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-secondary-700 sm:text-base break-words">
+          <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-secondary-700 dark:text-secondary-300 sm:text-base break-words">
             Select a guide category to explore mandatory documents, cold-weather clothing (&lt;10°C), sulfur respirator gear, and vital tips before your trek.
           </p>
         </div>
@@ -232,9 +232,9 @@ export function CustomTourCtaSection() {
     <section
       id="custom-tour"
       aria-labelledby="custom-tour-heading"
-      className="bg-white px-4 py-16 sm:px-8 sm:py-20 lg:py-24"
+      className="bg-white dark:bg-secondary-950 px-4 py-16 sm:px-8 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-secondary-200 bg-secondary-50 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-secondary-200 dark:border-secondary-800 bg-secondary-50 dark:bg-secondary-900 lg:grid-cols-2">
         <div className="relative isolate flex min-h-[380px] items-end overflow-hidden bg-secondary-950 px-6 py-8 sm:min-h-[440px] sm:px-10 sm:py-12 lg:min-h-[500px] lg:px-12">
           <div
             className="pointer-events-none absolute inset-0 z-0 grid grid-cols-3 grid-rows-3 opacity-55"
@@ -256,16 +256,16 @@ export function CustomTourCtaSection() {
         </div>
 
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-600">Custom tour</p>
-          <h3 className="mt-3 text-2xl font-black tracking-tight text-secondary-950 sm:text-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">Custom tour</p>
+          <h3 className="mt-3 text-2xl font-black tracking-tight text-secondary-950 dark:text-white sm:text-3xl">
             Custom Your Destination
           </h3>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-secondary-700 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-secondary-700 dark:text-secondary-300 sm:text-base">
             Choose the places you want to visit, then tell us your dates and group size. Our travel team will help plan an itinerary around your trip.
           </p>
           <Link
             href="/custom-package"
-            className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 py-3.5 text-sm font-bold text-secondary-950 transition hover:bg-primary-400 sm:w-fit"
+            className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 py-3.5 text-sm font-bold text-secondary-950 dark:text-secondary-950 transition hover:bg-primary-400 sm:w-fit"
           >
             Custom your destination <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

@@ -54,7 +54,7 @@ export default function GalleryPage() {
         );
 
   return (
-    <div className="bg-secondary-50 text-secondary-950 min-h-screen pb-24">
+    <div className="bg-secondary-50 dark:bg-secondary-950 text-secondary-950 dark:text-white min-h-screen pb-24">
       {/* HERO SECTION */}
       <section className="relative h-[35vh] min-h-64 flex items-center justify-center text-center">
         <div
@@ -84,7 +84,7 @@ export default function GalleryPage() {
               className={`px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                 selectedCategory === cat.value
                   ? "bg-primary-500 text-secondary-950 shadow-sm"
-                  : "bg-white text-secondary-700 border border-secondary-200 hover:border-primary-400"
+                  : "bg-white dark:bg-secondary-900 text-secondary-700 dark:text-secondary-200 border border-secondary-200 dark:border-secondary-800 hover:border-primary-400"
               }`}
             >
               {cat.label}
@@ -97,13 +97,13 @@ export default function GalleryPage() {
           <GalleryGridSkeleton count={8} />
         ) : filteredItems.length === 0 ? (
           /* EMPTY STATE */
-          <div className="text-center py-20 bg-white rounded-3xl border border-secondary-200 my-8 p-8">
+          <div className="text-center py-20 bg-white dark:bg-secondary-900 rounded-3xl border border-secondary-200 dark:border-secondary-800 my-8 p-8">
             <Camera className="w-12 h-12 text-secondary-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-secondary-900">No photos found in this category</h3>
-            <p className="text-xs text-secondary-500 mt-1">Please select another category to view more travel moments.</p>
+            <h3 className="text-base font-bold text-secondary-900 dark:text-white">No photos found in this category</h3>
+            <p className="text-xs text-secondary-500 dark:text-secondary-400 mt-1">Please select another category to view more travel moments.</p>
             <button
               onClick={() => setSelectedCategory("all")}
-              className="mt-4 px-5 py-2 rounded-full bg-primary-500 hover:bg-primary-400 text-secondary-950 font-bold text-xs transition"
+              className="mt-4 px-5 py-2 rounded-full bg-primary-500 hover:bg-primary-400 text-secondary-950 font-bold text-xs transition cursor-pointer"
             >
               Show All Photos
             </button>
@@ -115,7 +115,7 @@ export default function GalleryPage() {
               <div
                 key={item.id}
                 onClick={() => setSelectedPhoto(item)}
-                className="group relative rounded-3xl overflow-hidden aspect-4/3 bg-secondary-100 border border-secondary-200 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
+                className="group relative rounded-3xl overflow-hidden aspect-4/3 bg-secondary-100 dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-800 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <img
                   src={item.image}
@@ -153,7 +153,7 @@ export default function GalleryPage() {
           onClick={() => setSelectedPhoto(null)}
         >
           <div
-            className="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl relative"
+            className="max-w-4xl w-full bg-white dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-800 rounded-3xl overflow-hidden shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-16/10 bg-secondary-950">
@@ -171,14 +171,14 @@ export default function GalleryPage() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-6 bg-white dark:bg-secondary-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-bold text-primary-600 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider">
                   Ijen Tour Documentation
                 </span>
-                <h3 className="text-xl font-black text-secondary-950">{selectedPhoto.title}</h3>
+                <h3 className="text-xl font-black text-secondary-950 dark:text-white">{selectedPhoto.title}</h3>
                 {(selectedPhoto as any).caption && (
-                  <p className="text-xs text-secondary-600 mt-1 max-w-xl">
+                  <p className="text-xs text-secondary-600 dark:text-secondary-300 mt-1 max-w-xl">
                     {(selectedPhoto as any).caption}
                   </p>
                 )}

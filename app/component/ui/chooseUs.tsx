@@ -103,8 +103,10 @@ export default function ChooseUs() {
                       </span>
                     </div>
                     <div
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-200/70 dark:bg-secondary-800 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 bg-primary-500 text-secondary-950" : "text-secondary-600 dark:text-secondary-300"
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${
+                        isOpen
+                          ? "rotate-180 bg-primary-500 text-secondary-950"
+                          : "bg-secondary-200/70 dark:bg-secondary-800 text-secondary-600 dark:text-secondary-300"
                       }`}
                     >
                       <ChevronDown className="h-3.5 w-3.5" />

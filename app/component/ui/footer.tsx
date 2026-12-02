@@ -27,7 +27,7 @@ export default function Footer() {
   return (
     <>
       {/* Global Footer */}
-      <footer className="mt-auto border-t border-secondary-200/80 bg-white pt-16 pb-8 text-secondary-600">
+      <footer className="mt-auto border-t border-secondary-200/80 dark:border-secondary-800 bg-white dark:bg-secondary-950 pt-16 pb-8 text-secondary-600 dark:text-secondary-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Col */}
           <div className="col-span-1 md:col-span-1">
@@ -43,14 +43,14 @@ export default function Footer() {
                 className="hidden h-12 w-auto object-contain dark:block sm:h-14"
               />
             </Link>
-            <p className="text-sm leading-relaxed text-secondary-600">
+            <p className="text-sm leading-relaxed text-secondary-600 dark:text-secondary-300">
               Trusted professional tour service specializing in Mount Ijen Crater, Baluran National Park, Mount Bromo, and surrounding destinations.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950">Quick Links</h4>
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950 dark:text-white">Quick Links</h4>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/" className="hover:text-primary-500 transition-colors">Home</Link></li>
               <li><Link href="/packages" className="hover:text-primary-500 transition-colors">Tour Packages</Link></li>
@@ -67,7 +67,7 @@ export default function Footer() {
 
           {/* Article Categories */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950">Explore by Interest</h4>
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950 dark:text-white">Explore by Interest</h4>
             <ul className="space-y-2.5 text-sm">
               {articleCategories.map((category) => (
                 <li key={category}>
@@ -84,8 +84,8 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950">Contact Us</h4>
-            <ul className="space-y-4 text-sm text-secondary-600">
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950 dark:text-white">Contact Us</h4>
+            <ul className="space-y-4 text-sm text-secondary-600 dark:text-secondary-300">
               <li className="flex items-start">
                 <MapPin size={18} className="mr-3 mt-0.5 shrink-0 text-primary-500" />
                 <span>Jl. Raya Ijen No. 45, <span translate="no" className="notranslate">Banyuwangi</span>,<br />East Java, Indonesia</span>
@@ -112,14 +112,14 @@ export default function Footer() {
 
           {/* Social Links */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950">Follow Us</h4>
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-secondary-950 dark:text-white">Follow Us</h4>
             <div className="flex space-x-3">
               <a
                 href={OFFICIAL_SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 text-secondary-700 hover:bg-primary-500 hover:text-secondary-950 transition-all shadow-2xs"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 transition-all shadow-2xs"
               >
                 <FaInstagram size={16} />
               </a>
@@ -128,7 +128,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 text-secondary-700 hover:bg-primary-500 hover:text-secondary-950 transition-all shadow-2xs"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 transition-all shadow-2xs"
               >
                 <FaFacebook size={16} />
               </a>
@@ -137,7 +137,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Youtube"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 text-secondary-700 hover:bg-primary-500 hover:text-secondary-950 transition-all shadow-2xs"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-100 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 transition-all shadow-2xs"
               >
                 <FaYoutube size={16} />
               </a>
@@ -145,7 +145,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl border-t border-secondary-200/80 px-4 pt-6 text-center text-xs text-secondary-500 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl border-t border-secondary-200/80 dark:border-secondary-800 px-4 pt-6 text-center text-xs text-secondary-500 dark:text-secondary-400 sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} Mount Ijen Tour. All rights reserved.</p>
           <nav aria-label="Legal" className="mt-3 flex justify-center gap-5">
             <Link href="/privacy" className="transition-colors hover:text-primary-500">Privacy Policy</Link>

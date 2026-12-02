@@ -98,11 +98,11 @@ export default function PackagesSections() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.8, ease: easeIn }}
-      className="relative w-full overflow-hidden bg-secondary-50 text-secondary-950 flex items-center justify-center px-4 sm:px-8 py-20 sm:py-24 lg:py-28 select-none"
+      className="relative w-full overflow-hidden bg-secondary-50 dark:bg-secondary-950 text-secondary-950 dark:text-white flex items-center justify-center px-4 sm:px-8 py-20 sm:py-24 lg:py-28 select-none"
     >
       {/* 1. DYNAMIC FULL BACKGROUND (Desktop Only - Hidden on Mobile) */}
       <div className="hidden lg:flex absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="w-1/2 h-full bg-secondary-50" />
+        <div className="w-1/2 h-full bg-secondary-50 dark:bg-secondary-950" />
         <div className="relative w-1/2 h-full overflow-hidden">
           <AnimatePresence mode="popLayout">
             <motion.img
@@ -133,12 +133,12 @@ export default function PackagesSections() {
           <div className="space-y-3 sm:space-y-4">
             <h2
               id="packages-heading"
-              className="text-2xl sm:text-4xl lg:text-5xl font-black text-secondary-950 leading-tight tracking-tight"
+              className="text-2xl sm:text-4xl lg:text-5xl font-black text-secondary-950 dark:text-white leading-tight tracking-tight"
             >
               Mount Ijen & Banyuwangi Tour Packages
             </h2>
 
-            <p className="text-sm sm:text-base font-normal leading-relaxed text-secondary-700 max-w-lg mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base font-normal leading-relaxed text-secondary-700 dark:text-secondary-300 max-w-lg mx-auto lg:mx-0">
               Choose thoughtfully crafted tour packages to experience Mount Ijen, the electric Blue Fire, and the stunning landscapes of East Java up close.
             </p>
           </div>
@@ -147,7 +147,7 @@ export default function PackagesSections() {
           <div className="hidden lg:flex flex-wrap items-center justify-start gap-3 w-full">
             <Link
               href="/packages"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 sm:px-6 py-3 sm:py-3.5 text-secondary-950 text-xs sm:text-sm font-bold transition-all hover:bg-primary-400 hover:shadow-lg cursor-pointer transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 sm:px-6 py-3 sm:py-3.5 text-secondary-950 dark:text-secondary-950 text-xs sm:text-sm font-bold transition-all hover:bg-primary-400 hover:shadow-lg cursor-pointer transform hover:-translate-y-0.5"
             >
               <span>View All Packages</span>
               <ArrowRight className="hidden sm:inline-block w-4 h-4 stroke-[2.5]" />
@@ -173,8 +173,8 @@ export default function PackagesSections() {
                 {packagesData.map((pkg) => (
                   <CarouselItem key={pkg.id}>
                     <div className="p-1">
-                      <div className="overflow-hidden rounded-2xl border border-secondary-200/90 bg-white shadow-md text-secondary-950">
-                        <div className="relative aspect-4/3 w-full bg-secondary-100 overflow-hidden">
+                      <div className="overflow-hidden rounded-2xl border border-secondary-200/90 dark:border-secondary-800 bg-white dark:bg-secondary-900 shadow-md text-secondary-950 dark:text-white">
+                        <div className="relative aspect-4/3 w-full bg-secondary-100 dark:bg-secondary-800 overflow-hidden">
                           <Image
                             src={pkg.image || '/images/pkg-bluefire.png'}
                             alt={`${pkg.title} - Mount Ijen and Banyuwangi tour`}
@@ -182,7 +182,7 @@ export default function PackagesSections() {
                             sizes="(max-width: 640px) 100vw, 320px"
                             className="object-cover"
                           />
-                          <div className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-1 text-[10px] font-bold text-secondary-950 shadow-xs">
+                          <div className="absolute left-3 top-3 rounded-lg bg-white/95 dark:bg-secondary-950/90 dark:border dark:border-secondary-700/70 px-3 py-1 text-[10px] font-bold text-secondary-950 dark:text-white shadow-xs">
                             {pkg.badge || 'Ijen escape'}
                           </div>
                         </div>
@@ -200,27 +200,27 @@ export default function PackagesSections() {
                                   }`}
                                 />
                               ))}
-                              <span className="ml-1 font-bold text-secondary-700">
+                              <span className="ml-1 font-bold text-secondary-700 dark:text-secondary-200">
                                 {(pkg.rating || 4.9).toFixed(1)}
                               </span>
                             </div>
-                            <span className="text-secondary-500">{pkg.duration}</span>
+                            <span className="text-secondary-500 dark:text-secondary-400">{pkg.duration}</span>
                           </div>
 
-                          <h3 className="mb-3 line-clamp-2 text-sm font-extrabold leading-snug">
+                          <h3 className="mb-3 line-clamp-2 text-sm font-extrabold leading-snug text-secondary-950 dark:text-white">
                             {pkg.title}
                           </h3>
 
-                          <div className="flex items-end justify-between gap-3 border-t border-secondary-100 pt-3">
+                          <div className="flex items-end justify-between gap-3 border-t border-secondary-100 dark:border-secondary-800 pt-3">
                             <div>
-                              <p className="text-[10px] text-secondary-500">Starts from</p>
-                              <p className="mt-0.5 text-sm font-black text-primary-600">
+                              <p className="text-[10px] text-secondary-500 dark:text-secondary-400">Starts from</p>
+                              <p className="mt-0.5 text-sm font-black text-primary-600 dark:text-primary-400">
                                 {pkg.price}
                               </p>
                             </div>
                             <Link
                               href={`/packages/${pkg.id}`}
-                              className="text-xs font-bold text-primary-600 hover:text-primary-700 hover:underline px-2.5 py-1 rounded-md bg-primary-50 hover:bg-primary-100 transition inline-flex items-center"
+                              className="text-xs font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hover:underline px-2.5 py-1 rounded-md bg-primary-50 dark:bg-primary-500/15 hover:bg-primary-100 dark:hover:bg-primary-500/25 transition inline-flex items-center"
                             >
                               View details{' '}
                               <ArrowRight className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
@@ -240,7 +240,7 @@ export default function PackagesSections() {
             <div className="mt-7 sm:mt-8 flex items-center justify-center w-full">
               <Link
                 href="/packages"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 py-3.5 text-secondary-950 text-sm font-bold transition-all hover:bg-primary-400 hover:shadow-lg cursor-pointer transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 py-3.5 text-secondary-950 dark:text-secondary-950 text-sm font-bold transition-all hover:bg-primary-400 hover:shadow-lg cursor-pointer transform hover:-translate-y-0.5"
               >
                 <span>View All Packages</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -259,7 +259,7 @@ export default function PackagesSections() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ ease: easeIn, duration: 0.2 }}
-              className="absolute -left-12 xl:-left-16 top-1/2 -translate-y-1/2 z-40 items-center justify-center w-10 h-10 rounded-full bg-white text-secondary-950 shadow-md hover:shadow-xl transition-all hover:bg-primary-500 cursor-pointer flex"
+              className="absolute -left-12 xl:-left-16 top-1/2 -translate-y-1/2 z-40 items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-700 text-secondary-950 dark:text-white shadow-md hover:shadow-xl transition-all hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 dark:hover:border-primary-500 cursor-pointer flex"
             >
               <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
             </motion.button>
@@ -273,7 +273,7 @@ export default function PackagesSections() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               transition={{ ease: easeIn, duration: 0.2 }}
-              className="absolute -right-12 xl:-right-16 top-1/2 -translate-y-1/2 z-40 items-center justify-center w-10 h-10 rounded-full bg-white text-secondary-950 shadow-md hover:shadow-xl transition-all hover:bg-primary-500 cursor-pointer flex"
+              className="absolute -right-12 xl:-right-16 top-1/2 -translate-y-1/2 z-40 items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-secondary-900 border border-secondary-200 dark:border-secondary-700 text-secondary-950 dark:text-white shadow-md hover:shadow-xl transition-all hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 dark:hover:border-primary-500 cursor-pointer flex"
             >
               <ChevronRight className="w-5 h-5 stroke-[2.5]" />
             </motion.button>
@@ -301,9 +301,9 @@ export default function PackagesSections() {
                       setActiveIndex((prev) => prev + offset);
                     }
                   }}
-                  className="absolute w-72 overflow-hidden rounded-2xl border border-secondary-100 bg-white shadow-xl shadow-secondary-900/10 cursor-pointer transform-gpu will-change-transform"
+                  className="absolute w-72 overflow-hidden rounded-2xl border border-secondary-100 dark:border-secondary-800 bg-white dark:bg-secondary-900 shadow-xl shadow-secondary-900/10 dark:shadow-black/40 cursor-pointer transform-gpu will-change-transform"
                 >
-                  <div className="relative aspect-4/3 w-full bg-secondary-100 overflow-hidden">
+                  <div className="relative aspect-4/3 w-full bg-secondary-100 dark:bg-secondary-800 overflow-hidden">
                     <Image
                       src={pkg.image || '/images/pkg-bluefire.png'}
                       alt={`${pkg.title} - Mount Ijen and Banyuwangi tour`}
@@ -311,12 +311,12 @@ export default function PackagesSections() {
                       sizes="288px"
                       className="object-cover"
                     />
-                    <div className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-1 text-[10px] font-bold text-secondary-950 shadow-xs">
+                    <div className="absolute left-3 top-3 rounded-lg bg-white/95 dark:bg-secondary-950/90 dark:border dark:border-secondary-700/70 px-3 py-1 text-[10px] font-bold text-secondary-950 dark:text-white shadow-xs">
                       {pkg.badge || 'Ijen escape'}
                     </div>
                   </div>
 
-                  <div className="p-4 text-secondary-950 sm:p-5">
+                  <div className="p-4 text-secondary-950 dark:text-white sm:p-5">
                     <div className="mb-3 flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-1.5 text-primary-500">
                         {[0, 1, 2, 3, 4].map((star) => (
@@ -329,25 +329,25 @@ export default function PackagesSections() {
                             }`}
                           />
                         ))}
-                        <span className="ml-1 font-bold text-secondary-700">
+                        <span className="ml-1 font-bold text-secondary-700 dark:text-secondary-200">
                           {(pkg.rating || 4.9).toFixed(1)}
                         </span>
                       </div>
-                      <span className="text-secondary-500">{pkg.duration}</span>
+                      <span className="text-secondary-500 dark:text-secondary-400">{pkg.duration}</span>
                     </div>
 
-                    <h3 className="mb-3 line-clamp-2 text-sm font-extrabold leading-snug sm:text-base">
+                    <h3 className="mb-3 line-clamp-2 text-sm font-extrabold leading-snug sm:text-base text-secondary-950 dark:text-white">
                       {pkg.title}
                     </h3>
-                    <div className="flex items-end justify-between gap-3 border-t border-secondary-100 pt-3">
+                    <div className="flex items-end justify-between gap-3 border-t border-secondary-100 dark:border-secondary-800 pt-3">
                       <div>
-                        <p className="text-[10px] text-secondary-500">Starts from</p>
-                        <p className="mt-0.5 text-sm font-black text-primary-600">{pkg.price}</p>
+                        <p className="text-[10px] text-secondary-500 dark:text-secondary-400">Starts from</p>
+                        <p className="mt-0.5 text-sm font-black text-primary-600 dark:text-primary-400">{pkg.price}</p>
                       </div>
                       <Link
                         href={`/packages/${pkg.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs font-bold text-primary-600 hover:text-primary-700 hover:underline px-2 py-1 rounded-md bg-primary-50 hover:bg-primary-100 transition"
+                        className="text-xs font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hover:underline px-2 py-1 rounded-md bg-primary-50 dark:bg-primary-500/15 hover:bg-primary-100 dark:hover:bg-primary-500/25 transition"
                       >
                         View details{' '}
                         <ArrowRight className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />

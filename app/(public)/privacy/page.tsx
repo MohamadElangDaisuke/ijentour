@@ -38,23 +38,23 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-secondary-50 px-4 py-16 text-secondary-950 sm:px-8 sm:py-20">
-      <article className="mx-auto max-w-4xl rounded-3xl border border-secondary-200 bg-white p-6 shadow-sm sm:p-10 lg:p-14">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600">Draft for review</p>
-        <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-4 rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-relaxed text-secondary-800 dark:border-secondary-700 dark:bg-secondary-900 dark:text-secondary-200">
+    <div className="min-h-screen bg-secondary-50 dark:bg-secondary-950 px-4 py-16 text-secondary-950 dark:text-secondary-50 sm:px-8 sm:py-20 transition-colors">
+      <article className="mx-auto max-w-4xl rounded-3xl border border-secondary-200 dark:border-secondary-800 bg-white dark:bg-secondary-900 p-6 shadow-sm sm:p-10 lg:p-14 transition-colors">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-400">Draft for review</p>
+        <h1 className="mt-3 text-3xl font-black tracking-tight text-secondary-950 dark:text-white sm:text-4xl">Privacy Policy</h1>
+        <p className="mt-4 rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-relaxed text-secondary-800 dark:border-primary-500/30 dark:bg-primary-500/10 dark:text-secondary-200">
           This draft is based on the information currently visible in the application. Ijen Tour should review and complete it, especially the provider, retention, and legal-contact details, before treating it as its official privacy policy.
         </p>
         <div className="mt-10 space-y-8">
           {sections.map(({ title, content }) => (
             <section key={title}>
-              <h2 className="text-xl font-bold">{title}</h2>
-              <p className="mt-2 leading-relaxed text-secondary-700">{content}</p>
+              <h2 className="text-xl font-bold text-secondary-950 dark:text-white">{title}</h2>
+              <p className="mt-2 leading-relaxed text-secondary-700 dark:text-secondary-300">{content}</p>
             </section>
           ))}
         </div>
-        <p className="mt-10 border-t border-secondary-200 pt-6 text-sm text-secondary-600">
-          Contact: <a className="font-semibold text-primary-600 hover:underline" href="mailto:info@mountijentour.com">info@mountijentour.com</a>
+        <p className="mt-10 border-t border-secondary-200 dark:border-secondary-800 pt-6 text-sm text-secondary-600 dark:text-secondary-400">
+          Contact: <a className="font-semibold text-primary-600 dark:text-primary-400 hover:underline" href="mailto:info@mountijentour.com">info@mountijentour.com</a>
         </p>
       </article>
     </div>

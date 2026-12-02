@@ -70,18 +70,18 @@ export default function GallerySection() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6 }}
-      className="relative w-full overflow-hidden bg-white px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
+      className="relative w-full overflow-hidden bg-white dark:bg-secondary-950 px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
     >
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col items-center justify-between gap-5 text-center sm:text-left sm:flex-row sm:items-end">
           <div>
-            <h2 id="gallery-heading" className="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-secondary-950">
+            <h2 id="gallery-heading" className="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-secondary-950 dark:text-white">
               Mount Ijen and Banyuwangi Travel Gallery.
             </h2>
           </div>
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2 rounded-full border border-secondary-300 bg-secondary-50 px-5 py-3 text-sm font-bold text-secondary-800 transition hover:border-primary-500 hover:bg-primary-500 hover:text-secondary-950 mx-auto sm:mx-0 shrink-0"
+            className="inline-flex items-center gap-2 rounded-full border border-secondary-300 dark:border-secondary-700 bg-secondary-50 dark:bg-secondary-900 px-5 py-3 text-sm font-bold text-secondary-800 dark:text-secondary-200 transition hover:border-primary-500 dark:hover:border-primary-500 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 mx-auto sm:mx-0 shrink-0"
           >
             View all photos
             <ArrowRight className="h-4 w-4" />
@@ -89,7 +89,7 @@ export default function GallerySection() {
         </div>
 
         {stories.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-secondary-200 p-12 text-center text-sm text-secondary-500">
+          <p className="rounded-2xl border border-dashed border-secondary-200 dark:border-secondary-800 p-12 text-center text-sm text-secondary-500 dark:text-secondary-400">
             No gallery photos added yet.
           </p>
         ) : (
@@ -104,7 +104,7 @@ export default function GallerySection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
                 whileHover={{ y: -6 }}
-                className={`group relative overflow-hidden rounded-3xl bg-secondary-100 text-left cursor-pointer ${index === 0 ? 'col-span-2 row-span-2' : ''} ${index === 1 ? 'sm:col-start-3 sm:row-start-1' : ''} ${index === 2 ? 'sm:col-start-4 sm:row-start-1 sm:row-span-2' : ''} ${index === 3 ? 'sm:col-start-3 sm:row-start-2' : ''}`}
+                className={`group relative overflow-hidden rounded-3xl bg-secondary-100 dark:bg-secondary-900 text-left cursor-pointer ${index === 0 ? 'col-span-2 row-span-2' : ''} ${index === 1 ? 'sm:col-start-3 sm:row-start-1' : ''} ${index === 2 ? 'sm:col-start-4 sm:row-start-1 sm:row-span-2' : ''} ${index === 3 ? 'sm:col-start-3 sm:row-start-2' : ''}`}
               >
                 {story.image ? (
                   <Image
@@ -123,7 +123,7 @@ export default function GallerySection() {
                     <h3 className="text-sm font-bold text-white sm:text-base">{story.title}</h3>
                   </div>
                 </div>
-                <span className="absolute right-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold text-secondary-950 opacity-0 backdrop-blur transition group-hover:opacity-100">
+                <span className="absolute right-4 top-4 rounded-full bg-white/85 dark:bg-secondary-950/85 px-3 py-1 text-[10px] font-bold text-secondary-950 dark:text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
                   View photo
                 </span>
               </motion.button>
@@ -135,7 +135,7 @@ export default function GallerySection() {
       {selectedStory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm" onClick={() => setSelectedStory(null)}>
           <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-secondary-950 text-white shadow-2xl border border-secondary-800" onClick={(event) => event.stopPropagation()}>
-            <button type="button" onClick={() => setSelectedStory(null)} aria-label="Close photo" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-secondary-950 transition hover:bg-primary-500 cursor-pointer">
+            <button type="button" onClick={() => setSelectedStory(null)} aria-label="Close photo" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 dark:bg-secondary-900/90 text-secondary-950 dark:text-white transition hover:bg-primary-500 dark:hover:bg-primary-500 dark:hover:text-secondary-950 cursor-pointer">
               <X className="h-5 w-5" />
             </button>
             {selectedStory.image && (

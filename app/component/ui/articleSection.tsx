@@ -86,28 +86,28 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
     <section
       id={sectionId}
       aria-labelledby={`${sectionId}-heading`}
-      className="relative w-full overflow-hidden bg-white px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 text-secondary-950"
+      className="relative w-full overflow-hidden bg-white dark:bg-secondary-950 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 text-secondary-950 dark:text-white"
     >
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Heading Section: left-aligned on mobile matching destination section */}
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-left">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-400">
               Travel journal
             </p>
             <h2
               id={`${sectionId}-heading`}
-              className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight text-secondary-950"
+              className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight text-secondary-950 dark:text-white"
             >
               {heading}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-secondary-600">
+            <p className="mt-1 text-xs sm:text-sm text-secondary-600 dark:text-secondary-300">
               {subheading}
             </p>
           </div>
           <Link
             href="/blog"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-secondary-300 bg-secondary-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-secondary-800 transition hover:border-primary-500 hover:bg-primary-500 hover:text-secondary-950 shrink-0"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-secondary-300 dark:border-secondary-700 bg-secondary-50 dark:bg-secondary-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-secondary-800 dark:text-secondary-200 transition hover:border-primary-500 dark:hover:border-primary-500 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 shrink-0"
           >
             View all articles <ArrowRight className="h-4 w-4" />
           </Link>
@@ -121,9 +121,9 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
             onClick={() => handleScroll('left')}
             disabled={!canScrollLeft}
             aria-label="Scroll left"
-            className={`absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-30 md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white text-secondary-950 shadow-xl border border-secondary-100 transition-all duration-200 cursor-pointer ${
+            className={`absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-30 md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-secondary-900 text-secondary-950 dark:text-white shadow-xl border border-secondary-100 dark:border-secondary-700 transition-all duration-200 cursor-pointer ${
               canScrollLeft
-                ? 'opacity-100 hover:bg-primary-500 hover:scale-105 active:scale-95'
+                ? 'opacity-100 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 hover:scale-105 active:scale-95'
                 : 'opacity-0 pointer-events-none'
             }`}
           >
@@ -136,9 +136,9 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
             onClick={() => handleScroll('right')}
             disabled={!canScrollRight}
             aria-label="Scroll right"
-            className={`absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-30 md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white text-secondary-950 shadow-xl border border-secondary-100 transition-all duration-200 cursor-pointer ${
+            className={`absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-30 md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-secondary-900 text-secondary-950 dark:text-white shadow-xl border border-secondary-100 dark:border-secondary-700 transition-all duration-200 cursor-pointer ${
               canScrollRight
-                ? 'opacity-100 hover:bg-primary-500 hover:scale-105 active:scale-95'
+                ? 'opacity-100 hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 hover:scale-105 active:scale-95'
                 : 'opacity-0 pointer-events-none'
             }`}
           >
@@ -148,7 +148,7 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
           {/* Albums in 1 Single Row (card carousel on mobile, seamless album on desktop) */}
           <div
             ref={scrollRef}
-            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-hidden md:rounded-3xl border-0 md:border md:border-secondary-300/80 bg-transparent md:bg-secondary-950 shadow-none md:shadow-lg hide-scrollbar scroll-smooth snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden gap-3 sm:gap-4 md:gap-0 py-1 md:py-0"
+            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-hidden md:rounded-3xl border-0 md:border md:border-secondary-300/80 dark:md:border-secondary-800 bg-transparent md:bg-secondary-950 shadow-none md:shadow-lg hide-scrollbar scroll-smooth snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden gap-3 sm:gap-4 md:gap-0 py-1 md:py-0"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {displayArticles.map((article, index) => {
@@ -160,7 +160,7 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="group relative isolate flex min-h-[340px] sm:min-h-[400px] md:min-h-[440px] w-[285px] sm:w-[330px] md:w-auto shrink-0 md:shrink snap-start flex-col justify-end overflow-hidden rounded-2xl md:rounded-none border border-black/10 md:border-0 md:border-r md:last:border-r-0 md:border-white/20 p-5 sm:p-7 select-none transition duration-500 ease-out shadow-md md:shadow-none"
+                  className="group relative isolate flex min-h-[340px] sm:min-h-[400px] md:min-h-[440px] w-[285px] sm:w-[330px] md:w-auto shrink-0 md:shrink snap-start flex-col justify-end overflow-hidden rounded-2xl md:rounded-none border border-black/10 dark:border-white/10 md:border-0 md:border-r md:last:border-r-0 md:border-white/20 p-5 sm:p-7 select-none transition duration-500 ease-out shadow-md md:shadow-none"
                 >
                   <Link href={`/blog/${targetSlug}`} className="absolute inset-0 z-20" aria-label={article.title} />
 
@@ -181,7 +181,7 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
 
                   {/* Category Badge on Top-Left */}
                   <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                    <span className="inline-block rounded-md bg-white/90 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-secondary-950 shadow-xs">
+                    <span className="inline-block rounded-md bg-white/90 dark:bg-secondary-950/85 dark:border dark:border-white/15 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-secondary-950 dark:text-white shadow-xs">
                       {article.category}
                     </span>
                   </div>
@@ -213,7 +213,7 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
         <div className="mt-5 text-center sm:hidden">
           <Link
             href="/blog"
-            className="inline-flex items-center text-xs font-bold text-primary-600 hover:text-primary-700"
+            className="inline-flex items-center text-xs font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300"
           >
             View all articles <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
           </Link>

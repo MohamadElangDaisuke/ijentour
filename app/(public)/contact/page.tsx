@@ -75,7 +75,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="text-secondary-950 bg-secondary-50 min-h-screen flex flex-col">
+    <div className="text-secondary-950 dark:text-white bg-secondary-50 dark:bg-secondary-950 min-h-screen flex flex-col">
       {/* HERO SECTION */}
       <section className="relative h-[40vh] min-h-75 flex items-center justify-center text-center">
         <div
@@ -97,7 +97,7 @@ export default function ContactPage() {
 
       {/* MAIN CONTENT */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grow w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white rounded-3xl shadow-sm border border-secondary-100 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white dark:bg-secondary-900 rounded-3xl shadow-sm border border-secondary-100 dark:border-secondary-800 overflow-hidden">
           {/* LEFT COLUMN - CONTACT INFORMATION */}
           <div className="bg-secondary-950 text-white p-8 md:p-12">
             <h2 className="text-3xl font-black text-white mb-6">Contact Information</h2>
@@ -210,14 +210,14 @@ export default function ContactPage() {
 
           {/* RIGHT COLUMN - CONTACT FORM WITH BACKEND INTEGRATION */}
           <div className="p-8 md:p-12">
-            <h2 className="text-3xl font-black text-secondary-950 mb-6">Send a Message</h2>
+            <h2 className="text-3xl font-black text-secondary-950 dark:text-white mb-6">Send a Message</h2>
 
             {submitted && (
-              <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 animate-fade-in">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="mb-6 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-start gap-3 animate-fade-in">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-sm">Message Sent Successfully!</p>
-                  <p className="text-xs text-emerald-700 mt-0.5">
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300/90 mt-0.5">
                     Thank you for contacting Ijen Tour. Our travel specialists will get in touch with you via WhatsApp/Email shortly.
                   </p>
                 </div>
@@ -225,8 +225,8 @@ export default function ContactPage() {
             )}
 
             {error && (
-              <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+              <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                 <p className="text-xs">{error}</p>
               </div>
             )}
@@ -234,46 +234,46 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-secondary-800 mb-2">Full Name *</label>
+                  <label className="block text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-2">Full Name *</label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. John Doe"
-                    className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-xl text-sm text-secondary-900 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-xl text-sm text-secondary-900 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-secondary-800 mb-2">Email Address *</label>
+                  <label className="block text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-2">Email Address *</label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
-                    className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-xl text-sm text-secondary-900 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-xl text-sm text-secondary-900 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-secondary-800 mb-2">WhatsApp Number</label>
+                  <label className="block text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-2">WhatsApp Number</label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+62 812..."
-                    className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-xl text-sm text-secondary-900 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-xl text-sm text-secondary-900 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-secondary-800 mb-2">Select Package (Optional)</label>
+                  <label className="block text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-2">Select Package (Optional)</label>
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-xl text-sm text-secondary-700 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-xl text-sm text-secondary-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
                   >
                     <option value="">Select Subject / Tour Package...</option>
                     <option value="Midnight Expedition Blue Fire Ijen">Midnight Expedition Blue Fire Ijen</option>
@@ -287,21 +287,21 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-secondary-800 mb-2">Message or Inquiry *</label>
+                <label className="block text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-2">Message or Inquiry *</label>
                 <textarea
                   required
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your questions or specific travel requirements here..."
-                  className="w-full px-4 py-3 bg-secondary-50 border border-secondary-200 rounded-xl text-sm text-secondary-900 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                  className="w-full px-4 py-3 bg-secondary-50 dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-xl text-sm text-secondary-900 dark:text-white placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-primary-500 hover:bg-primary-600 disabled:opacity-60 text-secondary-950 font-extrabold py-4 rounded-xl shadow-xs hover:shadow transition duration-200 flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full bg-primary-500 hover:bg-primary-400 disabled:opacity-60 text-secondary-950 font-extrabold py-4 rounded-xl shadow-xs hover:shadow transition duration-200 flex items-center justify-center space-x-2 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -320,15 +320,15 @@ export default function ContactPage() {
         </div>
 
         {/* FAQ ACCORDION SECTION */}
-        <div className="mt-16 bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-secondary-100">
+        <div className="mt-16 bg-white dark:bg-secondary-900 rounded-3xl p-8 sm:p-12 shadow-sm border border-secondary-100 dark:border-secondary-800">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 block mb-2">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400 block mb-2">
               Frequently Asked Questions
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-secondary-950">
+            <h2 className="text-2xl sm:text-3xl font-black text-secondary-950 dark:text-white">
               Frequently Asked Questions
             </h2>
-            <p className="text-xs sm:text-sm text-secondary-600 mt-2">
+            <p className="text-xs sm:text-sm text-secondary-600 dark:text-secondary-300 mt-2">
               Quick answers to essential questions regarding the hike, tickets, and safety.
             </p>
           </div>
@@ -364,21 +364,21 @@ export default function ContactPage() {
               return (
                 <div
                   key={faq.id || idx}
-                  className="rounded-2xl border border-secondary-200/80 overflow-hidden bg-secondary-50/50 transition-all duration-200"
+                  className="rounded-2xl border border-secondary-200/80 dark:border-secondary-800 overflow-hidden bg-secondary-50/50 dark:bg-secondary-950/70 transition-all duration-200"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-secondary-950 hover:text-primary-600 transition cursor-pointer"
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-secondary-950 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition cursor-pointer"
                   >
                     <span className="text-sm sm:text-base leading-snug">{faq.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 text-secondary-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-primary-600" : ""
+                      className={`w-5 h-5 shrink-0 text-secondary-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-primary-600 dark:text-primary-400" : ""
                         }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-secondary-700 leading-relaxed border-t border-secondary-100/60 pt-3 bg-white/70">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-secondary-700 dark:text-secondary-300 leading-relaxed border-t border-secondary-100/60 dark:border-secondary-800 pt-3 bg-white/70 dark:bg-secondary-900/70">
                       {faq.answer}
                     </div>
                   )}
@@ -389,7 +389,7 @@ export default function ContactPage() {
         </div>
 
         {/* EMBED GOOGLE MAPS */}
-        <div className="mt-16 bg-white rounded-3xl p-4 shadow-sm border border-secondary-100 overflow-hidden h-96">
+        <div className="mt-16 bg-white dark:bg-secondary-900 rounded-3xl p-4 shadow-sm border border-secondary-100 dark:border-secondary-800 overflow-hidden h-96">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126388.94828135892!2d114.28654874457497!3d-8.23249051833513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd154fb4a654c67%3A0xb6146c86720f4c39!2sKawah%20Ijen!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
             width="100%"
@@ -399,6 +399,7 @@ export default function ContactPage() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             title="Google Maps Banyuwangi"
+            className="rounded-2xl dark:brightness-90 dark:contrast-105"
           ></iframe>
         </div>
       </main>

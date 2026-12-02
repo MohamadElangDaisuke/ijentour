@@ -63,13 +63,13 @@ export default function FaqSection() {
   const listToRender = faqs.length > 0 ? faqs : defaultFaqs;
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-white px-4 py-20 sm:px-8 sm:py-24 lg:py-28">
+    <section id="faq" className="relative overflow-hidden bg-white dark:bg-secondary-900 px-4 py-20 sm:px-8 sm:py-24 lg:py-28">
       <div className="max-w-4xl mx-auto">
         <div className="mb-14 max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-secondary-950 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-secondary-950 dark:text-white tracking-tight leading-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-secondary-700 leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-secondary-700 dark:text-secondary-300 leading-relaxed">
             Everything you need to know before your adventure to Mount Ijen.
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function FaqSection() {
             return (
               <div
                 key={idx}
-                className="bg-secondary-50 rounded-2xl border border-secondary-200/80 overflow-hidden shadow-2xs transition-all duration-200"
+                className="bg-secondary-50 dark:bg-secondary-950/80 rounded-2xl border border-secondary-200/80 dark:border-secondary-800 overflow-hidden shadow-2xs transition-all duration-200"
               >
                 <button
                   type="button"
@@ -88,12 +88,14 @@ export default function FaqSection() {
                   aria-expanded={isOpen}
                   className="w-full px-6 py-4.5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 >
-                  <span className="font-bold text-sm sm:text-base text-secondary-950 flex-1 text-center sm:text-left">
+                  <span className="font-bold text-sm sm:text-base text-secondary-950 dark:text-white flex-1 text-center sm:text-left">
                     {faq.q}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-full bg-secondary-200/70 flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-primary-500 text-secondary-950" : "text-secondary-700"
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen
+                        ? "rotate-180 bg-primary-500 text-secondary-950"
+                        : "bg-secondary-200/70 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -101,7 +103,7 @@ export default function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-secondary-600 leading-relaxed border-t border-secondary-200/60 mt-1 text-center sm:text-left">
+                  <div className="px-6 pb-5 pt-2.5 text-xs sm:text-sm text-secondary-600 dark:text-secondary-300 leading-relaxed border-t border-secondary-200/60 dark:border-secondary-800 text-center sm:text-left">
                     {faq.a}
                   </div>
                 )}

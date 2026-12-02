@@ -45,7 +45,7 @@ export default function ThemeToggle() {
     return (
       <div
         aria-hidden="true"
-        className="h-9 w-16 shrink-0 rounded-full border border-secondary-200 bg-secondary-200/60 p-0.5"
+        className="h-9 w-16 shrink-0 rounded-full border border-secondary-200 dark:border-secondary-700 bg-secondary-200/60 dark:bg-secondary-800/60 p-0.5"
       />
     );
   }

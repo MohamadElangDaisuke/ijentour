@@ -11,20 +11,20 @@ import FinalCta from '@/app/component/ui/finalCta';
 function renderFeatureIcon(name: string) {
   switch (name) {
     case 'Map':
-      return <Map size={32} className="text-secondary-600" />;
+      return <Map size={32} className="text-secondary-600 dark:text-secondary-300" />;
     case 'Award':
-      return <Award size={32} className="text-primary-600" />;
+      return <Award size={32} className="text-primary-600 dark:text-primary-400" />;
     case 'HeartHandshake':
-      return <HeartHandshake size={32} className="text-secondary-600" />;
+      return <HeartHandshake size={32} className="text-secondary-600 dark:text-secondary-300" />;
     case 'ShieldCheck':
     default:
-      return <ShieldCheck size={32} className="text-primary-600" />;
+      return <ShieldCheck size={32} className="text-primary-600 dark:text-primary-400" />;
   }
 }
 
 export default function AboutPage() {
   return (
-    <div className="text-secondary-950 bg-secondary-50 min-h-screen">
+    <div className="text-secondary-950 dark:text-white bg-secondary-50 dark:bg-secondary-950 min-h-screen">
 
       {/* HERO SECTION */}
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-center">
@@ -51,29 +51,29 @@ export default function AboutPage() {
         {/* STORY & VISION SECTION */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1 space-y-6">
-            <h2 className="text-3xl font-black text-secondary-950">
-              More Than Just <span className="text-primary-600">Tour Guides</span>
+            <h2 className="text-3xl font-black text-secondary-950 dark:text-white">
+              More Than Just <span className="text-primary-600 dark:text-primary-400">Tour Guides</span>
             </h2>
-            <p className="text-secondary-700 leading-relaxed">
+            <p className="text-secondary-700 dark:text-secondary-300 leading-relaxed">
               Based in <span translate="no" className="notranslate">Banyuwangi</span>, Ijen Tour was founded out of a deep passion for our local volcanic landscapes and a desire to share them with travelers worldwide. We are not just a travel agency; we are local residents who know every trail, sunrise vantage, and historic story behind Mount Ijen.
             </p>
-            <p className="text-secondary-700 leading-relaxed">
+            <p className="text-secondary-700 dark:text-secondary-300 leading-relaxed">
               Our vision is to deliver authentic and sustainable eco-tourism experiences. We are dedicated to empowering local communities—including sulfur miners and licensed regional guides—while protecting Mount Ijen's fragile volcanic environment for generations to come.
             </p>
             <div className="grid grid-cols-2 gap-6 pt-4">
               <div className="border-l-4 border-primary-500 pl-4">
-                <p className="text-3xl font-black text-secondary-950">5+</p>
-                <p className="text-sm text-secondary-600 font-medium">Years Experience</p>
+                <p className="text-3xl font-black text-secondary-950 dark:text-white">5+</p>
+                <p className="text-sm text-secondary-600 dark:text-secondary-400 font-medium">Years Experience</p>
               </div>
               <div className="border-l-4 border-secondary-500 pl-4">
-                <p className="text-3xl font-black text-secondary-950">2K+</p>
-                <p className="text-sm text-secondary-600 font-medium">Happy Travelers</p>
+                <p className="text-3xl font-black text-secondary-950 dark:text-white">2K+</p>
+                <p className="text-sm text-secondary-600 dark:text-secondary-400 font-medium">Happy Travelers</p>
               </div>
             </div>
           </div>
 
           <div className="order-1 lg:order-2">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3] border border-secondary-100 bg-secondary-100">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3] border border-secondary-100 dark:border-secondary-800 bg-secondary-100 dark:bg-secondary-900">
               <img
                 src="/images/ijen-expedition-tour.webp"
                 alt="Mount Ijen trekking"
@@ -85,10 +85,10 @@ export default function AboutPage() {
         </section>
 
         {/* WHY CHOOSE US SECTION */}
-        <section className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-secondary-100">
+        <section className="bg-white dark:bg-secondary-900 rounded-3xl p-8 md:p-12 shadow-sm border border-secondary-100 dark:border-secondary-800">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-black text-secondary-950 mb-4">Why Choose Us?</h2>
-            <p className="text-secondary-700 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-black text-secondary-950 dark:text-white mb-4">Why Choose Us?</h2>
+            <p className="text-secondary-700 dark:text-secondary-300 max-w-2xl mx-auto">
               We ensure every detail of your expedition is seamlessly planned, prioritizing safety without compromising the thrill of exploration.
             </p>
           </div>
@@ -96,11 +96,11 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {defaultFeatures.map((feature) => (
               <div key={feature.id || feature.title} className="flex flex-col items-center text-center p-4">
-                <div className="w-16 h-16 rounded-2xl bg-secondary-50 flex items-center justify-center mb-4 border border-secondary-200/60 shadow-xs">
+                <div className="w-16 h-16 rounded-2xl bg-secondary-50 dark:bg-secondary-950 flex items-center justify-center mb-4 border border-secondary-200/60 dark:border-secondary-800 shadow-xs">
                   {renderFeatureIcon(feature.iconName)}
                 </div>
-                <h3 className="font-bold text-secondary-950 mb-2">{feature.title}</h3>
-                <p className="text-sm text-secondary-700 leading-relaxed">{feature.description}</p>
+                <h3 className="font-bold text-secondary-950 dark:text-white mb-2">{feature.title}</h3>
+                <p className="text-sm text-secondary-700 dark:text-secondary-300 leading-relaxed">{feature.description}</p>
               </div>
             ))}
           </div>

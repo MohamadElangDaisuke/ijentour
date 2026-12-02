@@ -204,7 +204,7 @@ const CarouselPrevious = React.forwardRef<
       ref={ref}
       type="button"
       className={cn(
-        "absolute h-9 w-9 rounded-full border border-secondary-200 bg-white flex items-center justify-center shadow-md transition-colors hover:bg-primary-500 hover:text-secondary-950 disabled:pointer-events-none disabled:opacity-40 cursor-pointer z-20",
+        "absolute h-9 w-9 rounded-full border border-secondary-200 dark:border-secondary-700 bg-white dark:bg-secondary-900 text-secondary-950 dark:text-white flex items-center justify-center shadow-md transition-colors hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 dark:hover:border-primary-500 disabled:pointer-events-none disabled:opacity-40 cursor-pointer z-20",
         orientation === "horizontal"
           ? "-left-4 sm:-left-6 top-1/2 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -232,7 +232,7 @@ const CarouselNext = React.forwardRef<
       ref={ref}
       type="button"
       className={cn(
-        "absolute h-9 w-9 rounded-full border border-secondary-200 bg-white flex items-center justify-center shadow-md transition-colors hover:bg-primary-500 hover:text-secondary-950 disabled:pointer-events-none disabled:opacity-40 cursor-pointer z-20",
+        "absolute h-9 w-9 rounded-full border border-secondary-200 dark:border-secondary-700 bg-white dark:bg-secondary-900 text-secondary-950 dark:text-white flex items-center justify-center shadow-md transition-colors hover:bg-primary-500 dark:hover:bg-primary-500 hover:text-secondary-950 dark:hover:text-secondary-950 dark:hover:border-primary-500 disabled:pointer-events-none disabled:opacity-40 cursor-pointer z-20",
         orientation === "horizontal"
           ? "-right-4 sm:-right-6 top-1/2 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

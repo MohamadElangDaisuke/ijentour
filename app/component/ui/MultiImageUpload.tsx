@@ -90,11 +90,11 @@ export default function MultiImageUpload({
   return (
     <div className="w-full space-y-3">
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-bold text-secondary-800">
+        <label className="block text-xs font-bold text-secondary-800 dark:text-slate-200">
           {label} ({value.length}/{maxFiles})
         </label>
         {value.length > 0 && (
-          <span className="text-[11px] text-secondary-500 font-medium">
+          <span className="text-[11px] text-secondary-500 dark:text-slate-400 font-medium">
             {value.length} photos selected
           </span>
         )}
@@ -105,7 +105,7 @@ export default function MultiImageUpload({
         {value.map((url, idx) => (
           <div
             key={idx}
-            className="group relative rounded-2xl overflow-hidden aspect-4/3 bg-secondary-100 border border-secondary-200"
+            className="group relative rounded-2xl overflow-hidden aspect-4/3 bg-secondary-100 dark:bg-slate-800 border border-secondary-200 dark:border-slate-700"
           >
             <img
               src={url}
@@ -115,7 +115,7 @@ export default function MultiImageUpload({
             <button
               type="button"
               onClick={() => handleRemove(idx)}
-              className="absolute top-2 right-2 p-1.5 rounded-full bg-secondary-950/70 hover:bg-red-600 text-white transition shadow-sm"
+              className="absolute top-2 right-2 p-1.5 rounded-full bg-secondary-950/70 hover:bg-red-600 text-white transition shadow-sm cursor-pointer"
               title="Remove this photo"
             >
               <X className="w-3.5 h-3.5" />
@@ -127,16 +127,16 @@ export default function MultiImageUpload({
         {value.length < maxFiles && (
           <div
             onClick={() => !isUploading && fileInputRef.current?.click()}
-            className="rounded-2xl border-2 border-dashed border-secondary-300 hover:border-primary-500 bg-secondary-50/60 hover:bg-primary-50/30 flex flex-col items-center justify-center aspect-4/3 cursor-pointer transition p-3 text-center"
+            className="rounded-2xl border-2 border-dashed border-secondary-300 dark:border-slate-700 hover:border-primary-500 bg-secondary-50/60 dark:bg-slate-800/60 hover:bg-primary-50/30 dark:hover:bg-primary-500/10 flex flex-col items-center justify-center aspect-4/3 cursor-pointer transition p-3 text-center"
           >
             {isUploading ? (
               <Loader2 className="w-6 h-6 animate-spin text-primary-500 mb-1" />
             ) : (
-              <div className="p-2 rounded-xl bg-white border border-secondary-200 text-secondary-700 mb-1">
+              <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-secondary-200 dark:border-slate-700 text-secondary-700 dark:text-slate-300 mb-1">
                 <Plus className="w-4 h-4" />
               </div>
             )}
-            <span className="text-[11px] font-bold text-secondary-800">
+            <span className="text-[11px] font-bold text-secondary-800 dark:text-slate-200">
               {isUploading ? "Uploading..." : "Add Photo"}
             </span>
           </div>
@@ -154,7 +154,7 @@ export default function MultiImageUpload({
       />
 
       {errorMessage && (
-        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs">
           <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
           <span>{errorMessage}</span>
         </div>

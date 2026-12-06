@@ -62,11 +62,10 @@ export default function ExperienceSections() {
                     </span>
                   </div>
                   <div
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${
-                      isOpen
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${isOpen
                         ? "rotate-180 bg-primary-500 text-secondary-950"
                         : "bg-secondary-200/70 dark:bg-secondary-800 text-secondary-700 dark:text-secondary-300"
-                    }`}
+                      }`}
                   >
                     <ChevronDown className="w-4 h-4" />
                   </div>
@@ -87,9 +86,8 @@ export default function ExperienceSections() {
           {defaultExperienceSteps.map((stepItem, index) => (
             <article
               key={stepItem.step}
-              className={`flex flex-col items-start gap-4 text-left sm:flex-row sm:items-start ${
-                index !== defaultExperienceSteps.length - 1 ? 'border-b border-secondary-200/60 dark:border-secondary-800 pb-5' : ''
-              }`}
+              className={`flex flex-col items-start gap-4 text-left sm:flex-row sm:items-start ${index !== defaultExperienceSteps.length - 1 ? 'border-b border-secondary-200/60 dark:border-secondary-800 pb-5' : ''
+                }`}
             >
               <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-black shadow-xs ${stepItem.colorClass}`}>
                 {stepItem.step}
@@ -104,4 +102,4 @@ export default function ExperienceSections() {
       </div>
     </section>
   );
-}
+}

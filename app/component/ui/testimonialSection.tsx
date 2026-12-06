@@ -91,8 +91,7 @@ export default function TestimonialSection() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className={`w-4 h-4 ${
-                      i < (featuredTestimonial.rating || 5)
+                    className={`w-4 h-4 ${i < (featuredTestimonial.rating || 5)
                         ? "fill-amber-400 text-amber-400"
                         : "text-slate-300 dark:text-secondary-700"
                     }`}

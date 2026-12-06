@@ -378,7 +378,7 @@ export default function ContactPage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-secondary-700 dark:text-secondary-300 leading-relaxed border-t border-secondary-100/60 dark:border-secondary-800 pt-3 bg-white/70 dark:bg-secondary-900/70">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-secondary-700 leading-relaxed border-t border-secondary-100/60 pt-3 bg-white/70">
                       {faq.answer}
                     </div>
                   )}

@@ -201,7 +201,7 @@ export default function BookingLookupPage() {
                     booking.status === "CONFIRMED"
                       ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300"
                       : booking.status === "COMPLETED"
-                      ? "bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300"
+                      ? "bg-blue-100 dark:bg-[#1B363D]/60 text-blue-800 dark:text-secondary-200"
                       : booking.status === "CANCELLED"
                       ? "bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300"
                       : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
@@ -317,7 +317,7 @@ export default function BookingLookupPage() {
             <div className="pt-4 border-t border-secondary-100 dark:border-secondary-800 flex flex-col sm:flex-row gap-3 justify-end">
               <a
                 href={getWhatsAppLink(
-                  `Hello Ijen Tour Admin! I would like to inquire about my booking with code: *${booking.bookingCode}*. Thank you.`
+                  `Hello Mount Ijen Tour Admin! I would like to inquire about my booking with code: *${booking.bookingCode}*. Thank you.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -98,11 +98,11 @@ export default function PackagesSections() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.8, ease: easeIn }}
-      className="relative w-full overflow-hidden bg-secondary-50 dark:bg-secondary-950 text-secondary-950 dark:text-white flex items-center justify-center px-4 sm:px-8 py-20 sm:py-24 lg:py-28 select-none"
+      className="relative w-full overflow-hidden bg-secondary-50 dark:bg-[#0E1E24] text-secondary-950 dark:text-white flex items-center justify-center px-4 sm:px-8 py-20 sm:py-24 lg:py-28 select-none"
     >
       {/* 1. DYNAMIC FULL BACKGROUND (Desktop Only - Hidden on Mobile) */}
       <div className="hidden lg:flex absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="w-1/2 h-full bg-secondary-50 dark:bg-secondary-950" />
+        <div className="w-1/2 h-full bg-secondary-50 dark:bg-[#0E1E24]" />
         <div className="relative w-1/2 h-full overflow-hidden">
           <AnimatePresence mode="popLayout">
             <motion.img

@@ -388,8 +388,8 @@ export function classifyIntent(
       entities,
       clarificationPrompt:
         language === "id"
-          ? "Pertanyaan Anda terkait layanan Ijen Tour belum cukup spesifik. Anda dapat menanyakan tentang daftar paket, harga, jadwal, fasilitas, destinasi, atau rekomendasi sesuai budget."
-          : "Your question related to Ijen Tour services is a bit broad. You can ask about our tour package catalog, prices, duration, facilities, destinations, or get recommendations based on your budget.",
+          ? "Pertanyaan Anda terkait layanan Mount Ijen Tour belum cukup spesifik. Anda dapat menanyakan tentang daftar paket, harga, jadwal, fasilitas, destinasi, atau rekomendasi sesuai budget."
+          : "Your question related to Mount Ijen Tour services is a bit broad. You can ask about our tour package catalog, prices, duration, facilities, destinations, or get recommendations based on your budget.",
     };
   }
 

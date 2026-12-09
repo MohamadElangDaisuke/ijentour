@@ -66,7 +66,7 @@ export default function AdminStaffPage() {
   const [languages, setLanguages] = useState("English, Indonesian");
   const [rating, setRating] = useState("5.0");
   const [badge, setBadge] = useState("HPI Licensed");
-  const [phone, setPhone] = useState("+62 822-6817-7188");
+  const [phone, setPhone] = useState("+62 851-1701-5961");
   const [isFeatured, setIsFeatured] = useState(true);
   const [isActive, setIsActive] = useState(true);
   const [sortOrder, setSortOrder] = useState("1");
@@ -102,7 +102,7 @@ export default function AdminStaffPage() {
     setLanguages("English, Indonesian");
     setRating("5.0");
     setBadge("HPI Licensed");
-    setPhone("+62 822-6817-7188");
+    setPhone("+62 851-1701-5961");
     setIsFeatured(true);
     setIsActive(true);
     setSortOrder(String(staffList.length + 1));

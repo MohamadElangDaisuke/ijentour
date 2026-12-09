@@ -26,8 +26,8 @@ Tambahkan variabel lingkungan berikut:
 | Key | Value Contoh | Keterangan |
 | :--- | :--- | :--- |
 | `DATABASE_URL` | `file:./dev.db` | URL database (SQLite lokal atau PostgreSQL Supabase) |
-| `NEXT_PUBLIC_APP_URL` | `https://your-domain.vercel.app` | URL domain publik |
-| `ADMIN_WHATSAPP_NUMBER` | `6282268177188` | Nomor WhatsApp admin untuk pemesanan langsung |
+| `NEXT_PUBLIC_APP_URL` | `https://www.mountijentour.com` | URL domain publik |
+| `ADMIN_WHATSAPP_NUMBER` | `6285117015961` | Nomor WhatsApp admin untuk pemesanan langsung |
 | `GEMINI_API_KEY` | `AIzaSy...` | API Key Google Gemini untuk generator artikel AI |
 
 ### 4. Build & Output Settings

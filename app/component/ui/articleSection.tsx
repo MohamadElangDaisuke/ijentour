@@ -114,7 +114,7 @@ export default function ArticleSection({ variant = 'latest' }: ArticleSectionPro
         </div>
 
         {/* Carousel / Responsive Container: 1 Single Row, Seamless Album Space */}
-        <div className="relative group">
+        <div className="relative">
           {/* Previous Scroll Button (visible on mobile / scroll) */}
           <button
             type="button"

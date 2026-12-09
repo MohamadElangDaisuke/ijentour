@@ -161,7 +161,7 @@ export default function ContactPage() {
                   <Sparkles size={24} className="text-primary-400" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white mb-1">Ijen Tour Assistant</h4>
+                  <h4 className="font-bold text-white mb-1">Mount Ijen Tour Assistant</h4>
                   <p className="text-secondary-300 text-xs mb-2">Instant answers to tour prices, departure hours, and equipment questions.</p>
                   <button
                     type="button"
@@ -218,7 +218,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-bold text-sm">Message Sent Successfully!</p>
                   <p className="text-xs text-emerald-700 dark:text-emerald-300/90 mt-0.5">
-                    Thank you for contacting Ijen Tour. Our travel specialists will get in touch with you via WhatsApp/Email shortly.
+                    Thank you for contacting Mount Ijen Tour. Our travel specialists will get in touch with you via WhatsApp/Email shortly.
                   </p>
                 </div>
               </div>

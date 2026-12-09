@@ -450,7 +450,7 @@ export default function AdminTravelResourcesPage() {
                     </span>
                     <span>Icon: {resource.icon || "FileText"}</span>
                     {resource.link && (
-                      <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-medium">
+                      <span className="inline-flex items-center gap-1 text-blue-600 dark:text-secondary-300 font-medium">
                         <ExternalLink className="w-3 h-3" />
                         {resource.link}
                       </span>

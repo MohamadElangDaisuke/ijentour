@@ -202,7 +202,7 @@ Your goal is to suggest 5 to 6 compelling, high-CTR, SEO-optimized article topic
         break;
 
       case "categories":
-        instruction = `You are a content organizer for Ijen Tour.
+        instruction = `You are a content organizer for Mount Ijen Tour.
 The blog has standard primary categories: ${SYSTEM_CATEGORIES.join(", ")}.
 Based on the article topic and focus, suggest 4 to 5 most relevant categories in English.
 Strictly prioritize matching one or more of the existing categories (${SYSTEM_CATEGORIES.join(", ")}) or highly relevant travel niche categories (e.g. "Safety", "Transportation", "Photography").`;
@@ -212,7 +212,7 @@ Suggest 4 to 5 relevant category names for this blog article.`;
         break;
 
       case "focus":
-        instruction = `You are a travel content planner for Ijen Tour.
+        instruction = `You are a travel content planner for Mount Ijen Tour.
 Suggest 4 to 5 clear, actionable angles / focal points for the given article topic in English.
 Examples of angles:
 - For first-time international travelers who have never hiked a volcano
@@ -226,7 +226,7 @@ Suggest 4 to 5 distinct article focus angles in English (concise 1-sentence opti
         break;
 
       case "audiences":
-        instruction = `You are an audience targeting specialist for Ijen Tour.
+        instruction = `You are an audience targeting specialist for Mount Ijen Tour.
 Suggest 4 to 6 relevant target audience segments for this travel article in English.
 Examples: International Travelers, First-Time Visitors, Beginner Hikers, Adventure Seekers, Solo Travelers, Photography Enthusiasts, Backpackers, Family Travelers, Couples.`;
         userPrompt = `Topic: "${topic || "Mount Ijen Volcano Tour"}"
@@ -236,7 +236,7 @@ Suggest 5 to 6 target audiences most interested in this article.`;
         break;
 
       case "purposes":
-        instruction = `You are a content strategist for Ijen Tour.
+        instruction = `You are a content strategist for Mount Ijen Tour.
 Suggest 4 to 5 clear article purposes/goals suitable for the article topic and focus in English.
 Examples: Travel Guide, Safety Guide, How-To Guide, Packing & Gear Guide, Transportation Guide, Destination Overview, Booking-Oriented Conversion.`;
         userPrompt = `Topic: "${topic || "Mount Ijen Volcano Tour"}"
@@ -245,7 +245,7 @@ Suggest 4 to 5 specific article purposes/types.`;
         break;
 
       case "primaryKeywords":
-        instruction = `You are an SEO specialist for Ijen Tour.
+        instruction = `You are an SEO specialist for Mount Ijen Tour.
 Suggest 4 to 5 high-intent primary SEO keywords (search queries with strong search intent) for this travel article in English.
 Ensure keywords feel organic and directly match how real travelers search on Google. No keyword stuffing.`;
         userPrompt = `Topic: "${topic || "Mount Ijen"}"
@@ -257,7 +257,7 @@ Suggest 4 to 5 high-value primary SEO keywords.`;
         break;
 
       case "secondaryKeywords":
-        instruction = `You are an SEO specialist for Ijen Tour.
+        instruction = `You are an SEO specialist for Mount Ijen Tour.
 Suggest 6 to 8 secondary/LSI keywords and semantic tags for this article topic in English.
 These should support the primary keyword naturally (e.g. landmarks, equipment, locations, related terms).`;
         userPrompt = `Topic: "${topic || "Mount Ijen"}"

@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
       : null;
 
   return (
-    <div className="space-y-6 pb-12 w-full antialiased text-slate-800">
+    <div className="admin-dashboard space-y-6 pb-12 w-full antialiased text-slate-800">
       {/* ======================================================== */}
       {/* 2-COLUMN MAIN CONTENT (Travelia Layout)                  */}
       {/* ======================================================== */}
@@ -427,7 +427,7 @@ export default function AdminDashboardPage() {
             {/* 1. Total Bookings */}
             <Link
               href="/admin/bookings"
-              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-400/60 transition group flex flex-col justify-between"
+              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-400/60 transition flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FBA102] flex items-center justify-center shrink-0">
@@ -447,7 +447,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <p className="text-3xl font-black text-slate-900 tracking-tight group-hover:text-[#E07A00] transition">
+                <p className="text-3xl font-black text-slate-900 tracking-tight">
                   {stats.totalBookings}
                 </p>
                 <div className="flex items-center justify-between text-xs text-slate-500 mt-1">
@@ -464,7 +464,7 @@ export default function AdminDashboardPage() {
             {/* 2. Total Revenue */}
             <Link
               href="/admin/bookings"
-              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-teal-400/60 transition group flex flex-col justify-between"
+              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-teal-400/60 transition flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-600 flex items-center justify-center shrink-0">
@@ -485,7 +485,7 @@ export default function AdminDashboardPage() {
 
               <div>
                 <p
-                  className="text-3xl font-black text-slate-900 tracking-tight group-hover:text-teal-700 transition truncate"
+                  className="text-3xl font-black text-slate-900 tracking-tight truncate"
                   title={formatCurrency(stats.totalRevenue)}
                 >
                   {formatCompactRupiah(stats.totalRevenue)}
@@ -504,7 +504,7 @@ export default function AdminDashboardPage() {
             {/* 3. Pending Bookings */}
             <Link
               href="/admin/bookings"
-              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-orange-400/60 transition group flex flex-col justify-between"
+              className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-orange-400/60 transition flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-[#E07A00] flex items-center justify-center shrink-0">
@@ -524,7 +524,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div>
-                <p className="text-3xl font-black text-slate-900 tracking-tight group-hover:text-[#E07A00] transition">
+                <p className="text-3xl font-black text-slate-900 tracking-tight">
                   {stats.pendingBookings}
                 </p>
                 <div className="flex items-center justify-between text-xs text-slate-500 mt-1">
@@ -581,7 +581,7 @@ export default function AdminDashboardPage() {
                       className={`px-3 py-1.5 rounded-lg transition capitalize cursor-pointer text-xs ${
                         analyticsPeriod === mode
                           ? "bg-white text-slate-950 font-black shadow-xs border border-slate-200/60"
-                          : "text-slate-500 hover:text-slate-900"
+                          : "text-slate-500 hover:bg-white dark:hover:bg-surface-elevated"
                       }`}
                     >
                       {mode}
@@ -686,7 +686,7 @@ export default function AdminDashboardPage() {
               </div>
               <Link
                 href="/admin/bookings"
-                className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-border hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-500/10 text-slate-700 dark:text-secondary-200 hover:text-amber-900 dark:hover:text-primary-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-border hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-surface-elevated text-slate-700 dark:text-secondary-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
               >
                 <span>View All</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -731,7 +731,7 @@ export default function AdminDashboardPage() {
                           onClick={() => setActiveBooking(b)}
                         >
                           {/* Booking ID */}
-                          <td className="py-3.5 pl-2 font-mono font-bold text-slate-900 group-hover:text-[#E07A00] transition">
+                          <td className="py-3.5 pl-2 font-mono font-bold text-slate-900">
                             <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[11px]">
                               {b.bookingCode || `#${b.id.substring(0, 7)}`}
                             </span>
@@ -801,7 +801,7 @@ export default function AdminDashboardPage() {
                                 e.stopPropagation();
                                 setActiveBooking(b);
                               }}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-surface-elevated transition cursor-pointer"
                               title="Inspect Booking Details"
                             >
                               <Eye className="w-4 h-4" />
@@ -835,7 +835,7 @@ export default function AdminDashboardPage() {
               </h3>
               <Link
                 href="/admin/bookings"
-                className="text-xs font-bold text-[#E07A00] hover:text-[#FBA102] transition"
+                className="rounded-lg px-2 py-1 text-xs font-bold text-[#E07A00] transition hover:bg-amber-50/50 dark:hover:bg-surface-elevated"
               >
                 See All
               </Link>
@@ -854,7 +854,7 @@ export default function AdminDashboardPage() {
                       new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1)
                     )
                   }
-                  className="p-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+                  className="p-1 rounded-lg border border-slate-200 hover:bg-slate-100 dark:hover:bg-surface-elevated text-slate-600 transition cursor-pointer"
                   title="Previous Month"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
@@ -866,7 +866,7 @@ export default function AdminDashboardPage() {
                       new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1)
                     )
                   }
-                  className="p-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer"
+                  className="p-1 rounded-lg border border-slate-200 hover:bg-slate-100 dark:hover:bg-surface-elevated text-slate-600 transition cursor-pointer"
                   title="Next Month"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -905,10 +905,10 @@ export default function AdminDashboardPage() {
                       isSelected
                         ? "bg-slate-900 text-white shadow-xs"
                         : item.hasBookings
-                        ? "bg-amber-100 text-amber-900 font-extrabold hover:bg-amber-200"
+                        ? "bg-amber-100 text-amber-900 font-extrabold hover:bg-amber-200 dark:hover:bg-amber-500/20"
                         : item.isToday
                         ? "border border-amber-400 text-amber-600 font-extrabold"
-                        : "text-slate-700 hover:bg-slate-100"
+                        : "text-slate-700 hover:bg-slate-100 dark:hover:bg-surface-elevated"
                     }`}
                     title={
                       item.hasBookings
@@ -938,11 +938,11 @@ export default function AdminDashboardPage() {
                   <div
                     key={t.id}
                     onClick={() => setActiveBooking(t)}
-                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/60 border border-slate-100 hover:border-amber-200 transition cursor-pointer flex items-center justify-between gap-3 text-xs"
+                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/60 dark:hover:bg-surface-elevated border border-slate-100 hover:border-amber-200 transition cursor-pointer flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="min-w-0">
                       <p className="font-bold text-slate-900 truncate">
-                        {t.packageName || "Ijen Tour"}
+                        {t.packageName || "Mount Ijen Tour"}
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5">
                         {t.customerName} • {t.numParticipants || 1} Pax
@@ -1059,7 +1059,7 @@ export default function AdminDashboardPage() {
               </div>
               <Link
                 href="/admin/destinations"
-                className="text-xs font-bold text-[#E07A00] hover:text-[#FBA102] transition"
+                className="rounded-lg px-2 py-1 text-xs font-bold text-[#E07A00] transition hover:bg-amber-50/50 dark:hover:bg-surface-elevated"
               >
                 View All
               </Link>
@@ -1135,7 +1135,7 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveBooking(null)}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 transition cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-xs hover:bg-slate-50 dark:hover:bg-surface-elevated transition cursor-pointer"
               >
                 Close
               </button>

@@ -47,8 +47,8 @@ const ACTION_LABELS: Record<string, { label: string; color: string; badgeBg: str
   },
   UPDATE_ADMIN: {
     label: "Update Admin",
-    color: "text-sky-700 dark:text-sky-300",
-    badgeBg: "bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800",
+    color: "text-sky-700 dark:text-secondary-200",
+    badgeBg: "bg-sky-50 dark:bg-secondary-900/40 border-sky-200 dark:border-secondary-700",
   },
   ACTIVATE_ADMIN: {
     label: "Activate Account",
@@ -77,8 +77,8 @@ const ACTION_LABELS: Record<string, { label: string; color: string; badgeBg: str
   },
   UPDATE_SETTINGS: {
     label: "Update Settings",
-    color: "text-indigo-700 dark:text-indigo-300",
-    badgeBg: "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800",
+    color: "text-indigo-700 dark:text-secondary-200",
+    badgeBg: "bg-indigo-50 dark:bg-secondary-900/40 border-indigo-200 dark:border-secondary-700",
   },
   SYSTEM_CONFIG: {
     label: "System Config",

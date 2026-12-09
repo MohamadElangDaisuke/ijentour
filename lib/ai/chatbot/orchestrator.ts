@@ -86,7 +86,7 @@ export async function processHybridChatMessage(
   const injectionCheck = detectPromptInjection(rawQuery);
   if (injectionCheck.isInjection) {
     const politeRejection =
-      "Sorry, this request cannot be processed. I am exclusively designed to assist with Ijen Tour services, travel itineraries, and packages.";
+      "Sorry, this request cannot be processed. I am exclusively designed to assist with Mount Ijen Tour services, travel itineraries, and packages.";
 
     logChatbotEvent({
       timestamp: new Date().toISOString(),

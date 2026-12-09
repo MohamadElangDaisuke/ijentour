@@ -369,7 +369,7 @@ function CustomPackageBuilderContent() {
             <div className="flex items-center gap-3">
               <Sparkles className="w-5 h-5 text-amber-600 dark:text-primary-400 shrink-0" />
               <p className="text-xs sm:text-sm font-bold">
-                ✨ Synchronized with Ijen Tour Assistant:
+                ✨ Synchronized with Mount Ijen Tour Assistant:
                 <span className="font-normal text-secondary-700 dark:text-muted-foreground ml-1">
                   Your destination, date, transport, and participant preferences have been prefilled into the custom builder.
                 </span>
@@ -1222,7 +1222,7 @@ function CustomPackageBuilderContent() {
             <div className="pt-2 max-w-md mx-auto flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href={getWhatsAppLink(
-                  `Hello Ijen Tour! I just submitted a custom tour request with code: *${submittedBooking.bookingCode}* for ${submittedBooking.customerName}. Looking forward to discussing the final itinerary!`
+                  `Hello Mount Ijen Tour! I just submitted a custom tour request with code: *${submittedBooking.bookingCode}* for ${submittedBooking.customerName}. Looking forward to discussing the final itinerary!`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

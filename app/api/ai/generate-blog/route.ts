@@ -300,7 +300,7 @@ ${purpose ? `5. Editorial Intent: Structure the flow to serve as a high-value "$
      * Trekking distance is approx. 3 to 3.5 km with a steep gradient.
      * Required safety equipment: professional certified gas mask (respirator with gas filters for toxic sulfur dioxide / SO2 vapors), headlamp, layered clothing (temperatures can drop to 8-12°C before dawn), and sturdy trekking boots.
      * Accessible via Banyuwangi (train station / airport) or from Bali via Ketapang-Gilimanuk ferry.
-   - NEVER invent fictional prices, fake departure schedules, false regulations, or imaginary attractions. If pricing or park operating hours vary, mention that they follow official BKSDA park policies or suggest consulting Ijen Tour for the latest updates.
+   - NEVER invent fictional prices, fake departure schedules, false regulations, or imaginary attractions. If pricing or park operating hours vary, mention that they follow official BKSDA park policies or suggest consulting Mount Ijen Tour for the latest updates.
    - Natural SEO Integration: ${primaryKeyword ? `Naturally incorporate the primary keyword "${primaryKeyword}" in the title, the introduction, and relevant subheadings.` : "Natural keyword integration."} No keyword stuffing.
 
 7. STRICT MARKDOWN FORMATTING RULES FOR "content":
@@ -331,7 +331,7 @@ ${purpose ? `5. Editorial Intent: Structure the flow to serve as a high-value "$
 9. Call-to-Action (CTA):
    - ${
      includeCta
-       ? `Include an organic, helpful Call-to-Action at the end of the conclusion in "content", inviting travelers to join an all-inclusive guided Ijen Tour expedition (with certified local guides, safety respirators, and roundtrip hotel transfers). Keep it tasteful and professional.`
+       ? `Include an organic, helpful Call-to-Action at the end of the conclusion in "content", inviting travelers to join an all-inclusive guided Mount Ijen Tour expedition (with certified local guides, safety respirators, and roundtrip hotel transfers). Keep it tasteful and professional.`
        : `Do not include promotional sales pitches or commercial booking CTAs.`
    }
 10. Frequently Asked Questions (FAQ):
@@ -360,7 +360,7 @@ SEO Preferences:
 - Primary & Secondary Keywords: ${seoOptions.generateKeywords !== false ? "Yes" : "Basic"}
 - Relevant Tags: Yes
 - FAQ Section: ${seoOptions.generateFaq !== false ? "Yes (3-5 items in faq array only)" : "No"}
-- Include Ijen Tour Booking CTA: ${includeCta ? "Yes" : "No"}
+- Include Mount Ijen Tour Booking CTA: ${includeCta ? "Yes" : "No"}
 
 Write the entire article in high-quality, engaging English.
 Remember: "content" must be clean, structured PURE MARKDOWN without HTML and without repeating the H1 title.`;

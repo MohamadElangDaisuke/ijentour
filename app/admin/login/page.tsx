@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Lock,
   User,
@@ -12,7 +13,6 @@ import {
   ShieldCheck,
   AlertCircle,
   Loader2,
-  Compass,
 } from "lucide-react";
 import ThemeToggle from "@/app/component/ui/themeToggle";
 
@@ -67,146 +67,163 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-secondary-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden select-none">
-      {/* Background with Ambient Glow */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-25 filter blur-[1px] scale-105 pointer-events-none"
-        style={{ backgroundImage: "url('/images/the-best-view-of-kawah.webp')" }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary-950 via-secondary-950/85 to-secondary-950/70" />
+    <main className="relative flex min-h-screen items-center justify-center bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl lg:min-h-[640px] lg:grid-cols-2">
+        <section className="relative min-h-[280px] overflow-hidden sm:min-h-[340px] lg:min-h-[640px]" aria-label="Mount Ijen">
+          <Image
+            src="/images/the-best-view-of-kawah.webp"
+            alt="Panoramic view of the Kawah Ijen crater lake"
+            fill
+            priority
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25" />
 
-      {/* Decorative Orbs */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/10 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-sky-500/10 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
-        <ThemeToggle />
-      </div>
-
-      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Header */}
-        <div className="text-center mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-2xl font-black text-white tracking-tight group transition"
+            className="absolute left-6 top-6 inline-flex items-center"
+            aria-label="Mount Ijen Tour Home"
           >
-            <div className="w-10 h-10 rounded-2xl bg-primary-500 text-secondary-950 flex items-center justify-center font-black shadow-lg shadow-primary-500/30 group-hover:scale-105 transition">
-              <Compass className="w-5 h-5 stroke-[2.5]" />
-            </div>
-            <span>
-              Ijen<span className="text-primary-500">Tour</span>
-            </span>
+            <Image
+              src="/images/logo-light.png"
+              alt="Mount Ijen Tour and Trip Organizer"
+              width={621}
+              height={222}
+              className="h-9 w-auto object-contain dark:hidden sm:h-11"
+            />
+            <Image
+              src="/images/logo-dark.png"
+              alt="Mount Ijen Tour and Trip Organizer"
+              width={621}
+              height={222}
+              className="hidden h-9 w-auto object-contain dark:block sm:h-11"
+            />
           </Link>
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-500/15 border border-primary-500/30 text-primary-300 text-[11px] font-bold uppercase tracking-widest">
-            <ShieldCheck className="w-3.5 h-3.5 text-primary-400" />
-            <span>Official Administrator Portal</span>
-          </div>
-          <h2 className="mt-4 text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Sign In to Admin Panel
-          </h2>
-          <p className="mt-1 text-xs text-secondary-400">
-            Manage tour packages, destinations, reviews, and all Mount Ijen Tour website content.
-          </p>
-        </div>
 
-        {/* Card Container */}
-        <div className="bg-white/95 dark:bg-surface/95 backdrop-blur-xl rounded-3xl p-7 sm:p-9 shadow-2xl border border-white/20 dark:border-border text-secondary-950 dark:text-foreground">
-          {error && (
-            <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2.5 animate-in fade-in duration-200">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
-              <span className="font-semibold leading-relaxed">{error}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Username Field */}
-            <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-secondary-800 mb-1.5">
-                Administrator Username
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-secondary-400">
-                  <User className="w-4 h-4" />
-                </div>
-                <input
-                  type="text"
-                  required
-                  autoFocus
-                  autoComplete="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="superadmin or admin username"
-                  className="w-full pl-10 pr-4 py-3 bg-secondary-50 border border-secondary-200 rounded-2xl text-xs sm:text-sm font-medium text-secondary-950 placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition"
-                />
-              </div>
-            </div>
-
-            {/* Password Field */}
-            <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-secondary-800 mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-secondary-400">
-                  <Lock className="w-4 h-4" />
-                </div>
-                <input
-                  type={showPassword ? "text" : "password"}
-                  required
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full pl-10 pr-11 py-3 bg-secondary-50 border border-secondary-200 rounded-2xl text-xs sm:text-sm font-medium text-secondary-950 placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-secondary-400 hover:text-secondary-700 transition cursor-pointer"
-                  title={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Submit Button */}
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3.5 px-4 rounded-2xl bg-primary-500 hover:bg-primary-400 active:scale-[0.99] text-secondary-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-primary-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Verifying Credentials...</span>
-                  </>
-                ) : (
-                  <span>Sign In to Admin Dashboard →</span>
-                )}
-              </button>
-            </div>
-          </form>
-
-          {/* Security Disclaimer */}
-          <div className="mt-6 pt-5 border-t border-secondary-100 text-center">
-            <p className="text-[11px] text-secondary-500 leading-relaxed">
-              Authentication is protected with an encrypted JWT (HttpOnly) session. Access is restricted to authorized Mount Ijen Tour administrators.
+          <div className="absolute bottom-8 left-6 right-6 text-white sm:bottom-10 sm:left-10 sm:right-10">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-primary-300">
+              Explore East Java
+            </p>
+            <h1 className="max-w-md text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+              Discover the wonder of Mount Ijen.
+            </h1>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80">
+              Manage your tours and share the beauty of Ijen with travelers around the world.
             </p>
           </div>
-        </div>
+        </section>
 
-        {/* Back Link */}
-        <div className="text-center mt-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-secondary-400 hover:text-white transition"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Public Website</span>
-          </Link>
-        </div>
+        <section className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
+          <div className="w-full max-w-md">
+            <div className="mb-8">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary-500/20 bg-primary-500/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-primary-700 dark:text-primary-300">
+                <ShieldCheck className="h-3.5 w-3.5 text-primary-500" />
+                <span>Official Administrator Portal</span>
+              </div>
+              <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+                Sign in to your account
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Manage tour packages, destinations, reviews, and Mount Ijen Tour content.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <div className="flex items-center gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+                  <span className="font-semibold leading-relaxed">{error}</span>
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="admin-username" className="mb-1.5 block text-xs font-bold text-foreground">
+                  Administrator Username
+                </label>
+                <div className="relative">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-muted-foreground">
+                    <User className="h-4 w-4" />
+                  </div>
+                  <input
+                    id="admin-username"
+                    type="text"
+                    required
+                    autoFocus
+                    autoComplete="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-4 text-sm font-medium text-foreground transition focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="admin-password" className="mb-1.5 block text-xs font-bold text-foreground">
+                  Password
+                </label>
+                <div className="relative">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-muted-foreground">
+                    <Lock className="h-4 w-4" />
+                  </div>
+                  <input
+                    id="admin-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-11 text-sm font-medium text-foreground transition focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted-foreground transition hover:text-foreground"
+                    title={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-4 py-3.5 text-sm font-black tracking-wide text-secondary-950 shadow-lg shadow-primary-500/15 transition hover:bg-primary-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Verifying Credentials...</span>
+                    </>
+                  ) : (
+                    <span>Sign In to Admin Dashboard</span>
+                  )}
+                </button>
+              </div>
+            </form>
+
+            <div className="mt-7 border-t border-border pt-5">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Your session is protected with encrypted authentication and is restricted to authorized administrators.
+              </p>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to website</span>
+              </Link>
+              <ThemeToggle />
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

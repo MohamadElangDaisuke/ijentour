@@ -53,7 +53,7 @@ export default function DestinationInspiration() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white dark:bg-secondary-950 py-14 sm:py-18 lg:py-20 text-secondary-950 dark:text-white">
+    <section className="relative w-full overflow-hidden bg-white dark:bg-[#152B31] py-14 sm:py-18 lg:py-20 text-secondary-950 dark:text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Heading Section */}

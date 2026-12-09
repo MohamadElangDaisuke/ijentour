@@ -21,7 +21,7 @@ export function formatCurrency(amount: number): string {
 }
 
 /**
- * Format compact Indonesian Rupiah (e.g. Rp150 rb, Rp1,22 jt)
+ * Format compact Indonesian Rupiah (e.g. Rp150rb, Rp1,22jt)
  */
 export function formatCompactRupiah(amount: number): string {
   if (!amount || isNaN(amount) || amount === 0) return "Rp0";
@@ -31,17 +31,17 @@ export function formatCompactRupiah(amount: number): string {
   if (absAmount >= 1_000_000_000) {
     const val = absAmount / 1_000_000_000;
     const formatted = val.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
-    return `${sign}Rp${formatted} M`;
+    return `${sign}Rp${formatted}m`;
   }
   if (absAmount >= 1_000_000) {
     const val = absAmount / 1_000_000;
     const formatted = val.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
-    return `${sign}Rp${formatted} jt`;
+    return `${sign}Rp${formatted}jt`;
   }
   if (absAmount >= 1_000) {
     const val = absAmount / 1_000;
     const formatted = val.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
-    return `${sign}Rp${formatted} rb`;
+    return `${sign}Rp${formatted}rb`;
   }
   return `${sign}Rp${absAmount}`;
 }

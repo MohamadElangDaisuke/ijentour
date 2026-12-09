@@ -382,7 +382,7 @@ export default function AdminSettingsPage() {
                 Official Inquiries Email
               </span>
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <Mail className="w-4 h-4 text-sky-600" />
+                <Mail className="w-4 h-4 text-sky-600 dark:text-secondary-300" />
                 <span>info@mountijentour.com</span>
               </div>
               <span className="text-xs text-slate-500">Contact form messages & booking notifications destination</span>
@@ -455,7 +455,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-sky-600 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-sky-600 dark:text-secondary-300 font-bold text-xs uppercase tracking-wider">
                 <Layers className="w-4 h-4" />
                 <span>Frontend Framework</span>
               </div>

@@ -361,7 +361,7 @@ export default function BookingModal() {
                   Book Your Tour
                 </h2>
                 <p className="text-xs sm:text-sm text-secondary-600 dark:text-secondary-300">
-                  Fill in the details below to reserve directly with the Ijen Tour guide and coordinator team.
+                  Fill in the details below to reserve directly with the Mount Ijen Tour guide and coordinator team.
                 </p>
               </div>
 
@@ -883,7 +883,7 @@ export default function BookingModal() {
                   <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-secondary-100/70 dark:bg-secondary-800/50 text-[11px] text-secondary-600 dark:text-secondary-400">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
-                      Your information is safe. Click below to connect directly with official Ijen Tour WhatsApp support.
+                      Your information is safe. Click below to connect directly with official Mount Ijen Tour WhatsApp support.
                     </span>
                   </div>
 

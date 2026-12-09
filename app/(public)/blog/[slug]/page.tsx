@@ -151,7 +151,7 @@ export default function BlogDetailPage({ params }: PageProps) {
                 {(article.author || "Ijen").charAt(0)}
               </div>
               <div>
-                <p className="text-xs font-bold text-secondary-950 dark:text-white">{article.author || "Ijen Tour Team"}</p>
+                <p className="text-xs font-bold text-secondary-950 dark:text-white">{article.author || "Mount Ijen Tour Team"}</p>
                 <p className="text-[11px] text-secondary-500 dark:text-secondary-400">Writer & Mount Ijen Travel Specialist</p>
               </div>
             </div>

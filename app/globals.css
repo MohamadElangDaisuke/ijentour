@@ -63,6 +63,17 @@
   --primary: #fba102;
   --secondary: #419299;
   --destructive: #ef4444;
+  --secondary-50: #F1FAFA;
+  --secondary-100: #DCF1F1;
+  --secondary-200: #BEE2E3;
+  --secondary-300: #91CCCF;
+  --secondary-400: #5CAEB4;
+  --secondary-500: #419299;
+  --secondary-600: #387882;
+  --secondary-700: #33636B;
+  --secondary-800: #30535A;
+  --secondary-900: #2C464D;
+  --secondary-950: #1F383F;
 }
 
 @theme inline {
@@ -136,8 +147,8 @@ button, input, textarea, select, optgroup {
 }
 
 .dark .site-navbar {
-  background-color: rgb(8 20 23 / 0.92);
-  border-color: #30535a;
+  background-color: rgb(14 30 36 / 0.94);
+  border-color: #2c4e57;
   color: #f1fafa;
 }
 
@@ -147,41 +158,120 @@ button, input, textarea, select, optgroup {
    - Interactive `:hover` / `:focus` states are respected
    ============================================================ */
 .dark {
-  --background: #102329;
+  --background: #0e1e24;
   --foreground: #f1fafa;
+  --surface: #152b31;
+  --surface-secondary: #1b363d;
+  --surface-elevated: #1f3d45;
+  --muted: #22424a;
+  --muted-foreground: #96bbc0;
+  --border: #2c4e57;
+  --input: #11242a;
+  --ring: #fba102;
+  --primary: #fba102;
+  --secondary: #419299;
+  --secondary-50: #F1FAFA;
+  --secondary-100: #DCF1F1;
+  --secondary-200: #BEE2E3;
+  --secondary-300: #91CCCF;
+  --secondary-400: #5CAEB4;
+  --secondary-500: #419299;
+  --secondary-600: #387882;
+  --secondary-700: #33636B;
+  --secondary-800: #30535A;
+  --secondary-900: #2C464D;
+  --secondary-950: #1F383F;
+  --color-slate-50: #F1FAFA;
+  --color-slate-100: #DCF1F1;
+  --color-slate-200: #BEE2E3;
+  --color-slate-300: #91CCCF;
+  --color-slate-400: #5CAEB4;
+  --color-slate-500: #419299;
+  --color-slate-600: #387882;
+  --color-slate-700: #33636B;
+  --color-slate-800: #30535A;
+  --color-slate-900: #1B363D;
+  --color-slate-950: #0E1E24;
   color-scheme: dark;
 }
 
+.dark .admin-panel {
+  --background: #050505;
+  --foreground: #F2F2F2;
+  --surface: #0B0B0B;
+  --surface-secondary: #101010;
+  --surface-elevated: #171717;
+  --muted: #1C1C1C;
+  --muted-foreground: #A3A3A3;
+  --border: #242424;
+  --input: #0B0B0B;
+  --ring: #363636;
+  --secondary: #525252;
+  --secondary-50: #F5F5F5;
+  --secondary-100: #E5E5E5;
+  --secondary-200: #D4D4D4;
+  --secondary-300: #A3A3A3;
+  --secondary-400: #737373;
+  --secondary-500: #525252;
+  --secondary-600: #404040;
+  --secondary-700: #303030;
+  --secondary-800: #202020;
+  --secondary-900: #101010;
+  --secondary-950: #080808;
+  --color-slate-50: #F5F5F5;
+  --color-slate-100: #E5E5E5;
+  --color-slate-200: #D4D4D4;
+  --color-slate-300: #A3A3A3;
+  --color-slate-400: #737373;
+  --color-slate-500: #525252;
+  --color-slate-600: #404040;
+  --color-slate-700: #303030;
+  --color-slate-800: #202020;
+  --color-slate-900: #0B0B0B;
+  --color-slate-950: #050505;
+  --color-gray-50: #F5F5F5;
+  --color-gray-100: #E5E5E5;
+  --color-gray-200: #D4D4D4;
+  --color-gray-300: #A3A3A3;
+  --color-gray-400: #737373;
+  --color-gray-500: #525252;
+  --color-gray-600: #404040;
+  --color-gray-700: #303030;
+  --color-gray-800: #202020;
+  --color-gray-900: #0B0B0B;
+  --color-gray-950: #050505;
+}
+
 .dark body {
-  background-color: #102329;
+  background-color: #0e1e24;
   color: #f1fafa;
 }
 
 /* Fallback surface overrides only when element lacks explicit dark:bg-* and isn't hovered/focused */
 .dark :where(.bg-secondary-50, .bg-secondary-50\/40, .bg-secondary-50\/50, .bg-secondary-50\/60, .bg-secondary-50\/70, .bg-secondary-50\/80, .bg-secondary-50\/90):not([class*="dark:bg-"]):not(:hover):not(:focus) {
-  background-color: #102329;
+  background-color: #0e1e24;
   color: #f1fafa;
 }
 
-.dark :where(.bg-white, .bg-white\/98, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50):not([class*="dark:bg-"]):not(:hover):not(:focus) {
-  background-color: #18343a;
+.dark :where(.bg-white, .bg-white\/98, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50):not([class*="dark:bg-"]):not(.theme-toggle-thumb):not(:hover):not(:focus) {
+  background-color: #152b31;
   color: #f1fafa;
 }
 
 .dark :where(.bg-secondary-100, .bg-secondary-100\/60, .bg-secondary-100\/70, .bg-secondary-100\/80):not([class*="dark:bg-"]):not(:hover):not(:disabled) {
-  background-color: #24464d;
+  background-color: #33636B;
 }
 
 .dark :where(.bg-secondary-200, .bg-secondary-200\/60, .bg-secondary-200\/70, .bg-secondary-200\/80):not([class*="dark:bg-"]):not(:hover) {
-  background-color: #2c4f57;
+  background-color: #387882;
 }
 
 .dark :where(.bg-secondary-900):not([class*="dark:bg-"]):not(:hover) {
-  background-color: #0c1c21;
+  background-color: #1b363d;
 }
 
 .dark :where(.bg-secondary-950):not([class*="dark:bg-"]):not(:hover) {
-  background-color: #081417;
+  background-color: #1F383F;
 }
 
 .dark :where(.bg-primary-50, .bg-primary-50\/20, .bg-primary-50\/30, .bg-primary-50\/40, .bg-primary-50\/50, .bg-primary-50\/60, .bg-primary-50\/80):not([class*="dark:bg-"]):not(:hover) {
@@ -221,11 +311,11 @@ button, input, textarea, select, optgroup {
 
 /* Neutral & semantic tinted backgrounds (explicit classes, avoiding /10, /15, /20 glows) */
 .dark :where(.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/75, .bg-slate-50\/80, .bg-slate-100, .bg-slate-100\/80, .bg-slate-200, .bg-slate-200\/70, .bg-slate-200\/80):not([class*="dark:bg-"]):not(:hover) {
-  background-color: #1e293b;
+  background-color: #1b363d;
 }
 
 .dark :where(.hover\:bg-slate-50, .hover\:bg-slate-50\/80, .hover\:bg-slate-100, .hover\:bg-slate-100\/80, .hover\:bg-slate-200, .hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
-  background-color: #334155;
+  background-color: #2c4e57;
 }
 
 .dark :where(.bg-red-50, .bg-red-50\/30, .bg-red-100, .bg-rose-50, .bg-rose-100):not([class*="dark:bg-"]):not(:hover) {
@@ -237,7 +327,7 @@ button, input, textarea, select, optgroup {
 }
 
 .dark :where(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, .bg-sky-50, .bg-sky-100):not([class*="dark:bg-"]):not(:hover) {
-  background-color: #1b2f45;
+  background-color: #1b363d;
 }
 
 .dark :where(.bg-amber-50, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-100, .bg-yellow-50, .bg-yellow-100, .bg-orange-50, .bg-orange-100):not([class*="dark:bg-"]):not(:hover) {
@@ -283,133 +373,6 @@ button, input, textarea, select, optgroup {
 
 .dark :where(.text-blue-600, .text-blue-700, .text-blue-800, .text-sky-600, .text-sky-700, .text-sky-800):not([class*="dark:text-"]) {
   color: #7dd3fc;
-=======
-  background-color: rgb(14 30 36 / 0.9);
-  border-color: var(--border);
-  color: var(--foreground);
-}
-
-/* Safe, non-invasive Dark Mode fallbacks:
-   - Exact class selectors (never matching hover: or opacity modifiers accidentally)
-   - Guarded with :not([class*="dark:..."]) so explicit Tailwind dark:* utilities always win
-   - Zero !important rules */
-.dark {
-  color-scheme: dark;
-}
-
-.dark body,
-.dark .bg-secondary-50:not([class*="dark:bg-"]) {
-  background-color: var(--background);
-  color: var(--foreground);
-}
-
-.dark .bg-white:not([class*="dark:bg-"]):not(.theme-toggle-thumb) {
-  background-color: var(--surface);
-  color: var(--foreground);
-}
-
-.dark .bg-secondary-100:not([class*="dark:bg-"]) {
-  background-color: var(--surface-secondary);
-}
-
-.dark .bg-secondary-200:not([class*="dark:bg-"]) {
-  background-color: var(--muted);
-}
-
-.dark .bg-secondary-900:not([class*="dark:bg-"]) {
-  background-color: #0b191e;
-}
-
-.dark .bg-secondary-950:not([class*="dark:bg-"]) {
-  background-color: #081417;
-}
-
-.dark .bg-slate-50:not([class*="dark:bg-"]),
-.dark .bg-gray-50:not([class*="dark:bg-"]),
-.dark .bg-zinc-50:not([class*="dark:bg-"]),
-.dark .bg-neutral-50:not([class*="dark:bg-"]) {
-  background-color: var(--surface-secondary);
-}
-
-.dark .bg-slate-100:not([class*="dark:bg-"]),
-.dark .bg-gray-100:not([class*="dark:bg-"]),
-.dark .bg-zinc-100:not([class*="dark:bg-"]),
-.dark .bg-neutral-100:not([class*="dark:bg-"]) {
-  background-color: var(--muted);
-}
-
-.dark .bg-slate-200:not([class*="dark:bg-"]),
-.dark .bg-gray-200:not([class*="dark:bg-"]) {
-  background-color: #274a53;
-}
-
-.dark .text-secondary-950:not([class*="dark:text-"]) {
-  color: #f1fafa;
-}
-
-.dark .text-secondary-900:not([class*="dark:text-"]),
-.dark .text-secondary-800:not([class*="dark:text-"]) {
-  color: #dceff1;
-}
-
-.dark .text-secondary-700:not([class*="dark:text-"]),
-.dark .text-secondary-600:not([class*="dark:text-"]) {
-  color: #b4d2d6;
-}
-
-.dark .text-secondary-500:not([class*="dark:text-"]),
-.dark .text-secondary-400:not([class*="dark:text-"]) {
-  color: #88b2b7;
-}
-
-.dark .text-gray-900:not([class*="dark:text-"]),
-.dark .text-slate-900:not([class*="dark:text-"]),
-.dark .text-gray-800:not([class*="dark:text-"]),
-.dark .text-slate-800:not([class*="dark:text-"]) {
-  color: #f1fafa;
-}
-
-.dark .text-gray-700:not([class*="dark:text-"]),
-.dark .text-slate-700:not([class*="dark:text-"]),
-.dark .text-gray-600:not([class*="dark:text-"]),
-.dark .text-slate-600:not([class*="dark:text-"]) {
-  color: #b4d2d6;
-}
-
-.dark .text-gray-500:not([class*="dark:text-"]),
-.dark .text-slate-500:not([class*="dark:text-"]),
-.dark .text-gray-400:not([class*="dark:text-"]),
-.dark .text-slate-400:not([class*="dark:text-"]) {
-  color: #88b2b7;
-}
-
-.dark .border-secondary-100:not([class*="dark:border-"]),
-.dark .border-secondary-200:not([class*="dark:border-"]),
-.dark .border-gray-100:not([class*="dark:border-"]),
-.dark .border-gray-200:not([class*="dark:border-"]),
-.dark .border-slate-100:not([class*="dark:border-"]),
-.dark .border-slate-200:not([class*="dark:border-"]) {
-  border-color: var(--border);
-}
-
-.dark .border-secondary-300:not([class*="dark:border-"]),
-.dark .border-gray-300:not([class*="dark:border-"]),
-.dark .border-slate-300:not([class*="dark:border-"]) {
-  border-color: #386570;
-}
-
-.dark .bg-primary-50:not([class*="dark:bg-"]) {
-  background-color: rgb(251 161 2 / 0.12);
-}
-
-.dark .bg-primary-100:not([class*="dark:bg-"]) {
-  background-color: rgb(251 161 2 / 0.2);
-}
-
-.dark .text-primary-700:not([class*="dark:text-"]),
-.dark .text-primary-600:not([class*="dark:text-"]) {
-  color: #ffd647;
->>>>>>> ec3832ec64a0d8fd5d9ad8480581535690daf722
 }
 
 .dark :where(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950):not([class*="dark:text-"]) {
@@ -449,7 +412,7 @@ button, input, textarea, select, optgroup {
 }
 
 .dark :where(.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-gray-100, .border-gray-200):not([class*="dark:border-"]) {
-  border-color: #334155;
+  border-color: #2c4e57;
 }
 
 .dark :where(.border-red-100, .border-red-200, .border-rose-100, .border-rose-200, .border-rose-200\/80):not([class*="dark:border-"]) {
@@ -473,7 +436,7 @@ button, input, textarea, select, optgroup {
 }
 
 .dark :where(.divide-slate-100, .divide-slate-200):not([class*="dark:divide-"]) > :not(:last-child) {
-  border-color: #334155;
+  border-color: #2c4e57;
 }
 
 /* Ring colors (e.g. timeline circles using ring-white) */
@@ -506,12 +469,115 @@ button, input, textarea, select, optgroup {
   color: #f1fafa;
 }
 
+.dark .admin-panel :where(.bg-secondary-50, .bg-secondary-50\/40, .bg-secondary-50\/50, .bg-secondary-50\/60, .bg-secondary-50\/70, .bg-secondary-50\/80, .bg-secondary-50\/90):not([class*="dark:bg-"]) {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.dark .admin-panel :where(.bg-white, .bg-white\/98, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50):not([class*="dark:bg-"]):not(.theme-toggle-thumb) {
+  background-color: var(--surface) !important;
+  color: var(--foreground);
+}
+
+.dark .admin-panel :where(.bg-secondary-100, .bg-secondary-100\/60, .bg-secondary-100\/70, .bg-secondary-100\/80):not([class*="dark:bg-"]):not(:disabled) {
+  background-color: var(--muted);
+}
+
+.dark .admin-panel :where(.bg-secondary-200, .bg-secondary-200\/60, .bg-secondary-200\/70, .bg-secondary-200\/80):not([class*="dark:bg-"]) {
+  background-color: var(--border);
+}
+
+.dark .admin-panel :where(.bg-secondary-900):not([class*="dark:bg-"]) {
+  background-color: var(--surface-secondary);
+}
+
+.dark .admin-panel :where(.bg-secondary-950):not([class*="dark:bg-"]) {
+  background-color: var(--secondary-950);
+}
+
+.dark .admin-panel :where(.hover\:bg-white, .hover\:bg-white\/60, .hover\:bg-white\/80, .hover\:bg-white\/90):not([class*="dark:hover:bg-"]):hover,
+.dark .admin-panel :where(.focus\:bg-white):not([class*="dark:focus:bg-"]):focus,
+.dark .admin-panel :where(.focus-within\:bg-white):not([class*="dark:focus-within:bg-"]):focus-within {
+  background-color: var(--surface-elevated);
+}
+
+.dark .admin-panel :where(.hover\:bg-secondary-50, .hover\:bg-secondary-50\/90, .hover\:bg-secondary-100, .hover\:bg-secondary-100\/70):not([class*="dark:hover:bg-"]):hover,
+.dark .admin-panel :where(.hover\:bg-slate-50, .hover\:bg-slate-50\/80, .hover\:bg-slate-100, .hover\:bg-slate-100\/80, .hover\:bg-slate-200, .hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
+  background-color: var(--surface-elevated);
+}
+
+.dark .admin-panel :where(.bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/75, .bg-slate-50\/80, .bg-slate-100, .bg-slate-100\/80, .bg-slate-200):not([class*="dark:bg-"]) {
+  background-color: var(--surface-secondary);
+}
+
+.dark .admin-panel :where(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, .bg-sky-50, .bg-sky-100):not([class*="dark:bg-"]) {
+  background-color: var(--surface-secondary);
+}
+
+.dark .admin-panel :where(.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-gray-100, .border-gray-200):not([class*="dark:border-"]) {
+  border-color: var(--border);
+}
+
+.dark .admin-panel :where(.divide-slate-100, .divide-slate-200):not([class*="dark:divide-"]) > :not(:last-child) {
+  border-color: var(--border);
+}
+
+.dark .admin-panel [class*="border-amber-"],
+.dark .admin-panel [class*="border-primary-"],
+.dark .admin-panel [class*="border-emerald-"],
+.dark .admin-panel [class*="border-teal-"],
+.dark .admin-panel [class*="border-secondary-300"],
+.dark .admin-panel [class*="border-white/"] {
+  border-color: var(--border) !important;
+}
+
+.dark .admin-panel [class*="hover:border-"]:hover {
+  border-color: var(--border) !important;
+}
+
+.dark .admin-panel .admin-dashboard [class*="hover:border-"]:hover {
+  border-color: #363636 !important;
+}
+
+.dark .admin-panel select option {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
 .dark .theme-toggle-thumb {
-  background-color: #f1fafa;
+  background-color: #ffffff;
+}
+
+.dark .admin-panel :where(button, a, input, textarea, select):focus,
+.dark .admin-panel :where(button, a, input, textarea, select):focus-visible {
+  --tw-ring-color: #363636;
+  outline-color: #363636;
+}
+
+.dark .admin-panel :where(input, textarea, select):focus {
+  border-color: #303030;
+}
+
+.dark .admin-panel .bg-primary-500.text-secondary-950,
+.dark .admin-panel .bg-primary-400.text-secondary-950,
+.dark .admin-panel .bg-primary-300.text-secondary-950,
+.dark .admin-panel [class*="hover:bg-primary-500"][class*="hover:text-secondary-950"]:hover,
+.dark .admin-panel .group:hover [class*="group-hover:bg-primary-500"][class*="group-hover:text-secondary-950"] {
+  color: #050505 !important;
+}
+
+.dark .admin-panel .bg-amber-500.text-slate-950,
+.dark .admin-panel .bg-amber-400.text-slate-950,
+.dark .admin-panel .bg-\[\#FBA102\].text-slate-950 {
+  color: #050505 !important;
 }
 
 .dark .theme-toggle-thumb .text-secondary-800 {
   color: #1f383f;
+}
+
+.dark .admin-panel .theme-toggle-thumb .text-secondary-800 {
+  color: #050505;
 }
 
 .dark [class*="text-[#128C7E]"] {
@@ -534,7 +600,7 @@ button, input, textarea, select, optgroup {
 }
 
 .dark .experience-gradient {
-  background-image: linear-gradient(to left, transparent, rgb(21 43 49 / 0.5), #152b31);
+  background-image: linear-gradient(to left, transparent, rgb(14 30 36 / 0.5), #0e1e24);
 }
 
 /* Subtle custom scrollbar styling */
@@ -554,6 +620,14 @@ button, input, textarea, select, optgroup {
 
 .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #419299;
+}
+
+.dark .admin-panel .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #292929;
+}
+
+.dark .admin-panel .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3A3A3A;
 }
 
 .dark .packages-heading,

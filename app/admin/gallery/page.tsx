@@ -52,7 +52,7 @@ export default function AdminGalleryPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const loadGallery = () => {
-    fetch("/api/gallery")
+    fetch("/api/gallery?admin=true")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.items) {

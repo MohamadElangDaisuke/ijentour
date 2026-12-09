@@ -63,7 +63,7 @@ export default function FaqSection() {
   const listToRender = faqs.length > 0 ? faqs : defaultFaqs;
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-white dark:bg-secondary-900 px-4 py-20 sm:px-8 sm:py-24 lg:py-28">
+    <section id="faq" className="relative overflow-hidden bg-white dark:bg-secondary-950 px-4 py-20 sm:px-8 sm:py-24 lg:py-28">
       <div className="max-w-4xl mx-auto">
         <div className="mb-14 max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-secondary-950 dark:text-white tracking-tight leading-tight">
@@ -113,7 +113,7 @@ export default function FaqSection() {
         </div>
 
         {/* WhatsApp Help Banner */}
-        <div className="mt-12 p-6 sm:p-7 rounded-3xl bg-secondary-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-secondary-800 text-center sm:text-left">
+        <div className="mt-12 p-6 sm:p-7 rounded-3xl bg-secondary-900 dark:bg-[#0E1E24] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-secondary-800 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-[#25D366] flex items-center justify-center shrink-0">
               <FaWhatsapp className="w-6 h-6 text-[#25D366]" />

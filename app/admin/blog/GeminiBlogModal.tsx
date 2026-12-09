@@ -1352,7 +1352,7 @@ export default function GeminiBlogModal({
                       onChange={(e) => setIncludeCta(e.target.checked)}
                       className="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 accent-amber-500 cursor-pointer"
                     />
-                    <span className="text-amber-900 font-bold">Booking CTA (Ijen Tour)</span>
+                    <span className="text-amber-900 font-bold">Booking CTA (Mount Ijen Tour)</span>
                   </label>
                 </div>
               </div>

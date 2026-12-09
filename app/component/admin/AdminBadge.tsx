@@ -48,7 +48,7 @@ export default function AdminBadge({
       dotColor = "bg-amber-500 animate-pulse";
       break;
     case "COMPLETED":
-      styles = "bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800";
+      styles = "bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-secondary-900/40 dark:text-secondary-200 dark:border-secondary-700";
       dotColor = "bg-sky-500";
       break;
     case "CANCELLED":

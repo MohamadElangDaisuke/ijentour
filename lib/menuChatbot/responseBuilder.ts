@@ -57,7 +57,7 @@ function navWhatsApp(message?: string): NavigationButton {
 export function buildMainMenuResponse(): MenuChatbotResponse {
   return {
     screen: "MAIN_MENU",
-    title: "🌋 Welcome to Ijen Tour",
+    title: "🌋 Welcome to Mount Ijen Tour",
     subtitle:
       "Discover the mystical Blue Fire & East Java Wonders. How can we help you today?",
     menuItems: MAIN_MENU_ITEMS,
@@ -375,7 +375,7 @@ export async function buildItemDetailResponse(
     }
 
     const inquiryLink = getWhatsAppLink(
-      `Hello Ijen Tour! I am interested in visiting ${dest.name}. Could you please share tour options and availability?`
+      `Hello Mount Ijen Tour! I am interested in visiting ${dest.name}. Could you please share tour options and availability?`
     );
 
     let answerText = "";
@@ -625,15 +625,15 @@ export function buildWhatsAppResponse(
 
   let message: string;
   if (subAction === "booking_inquiry") {
-    message = `Hello Ijen Tour! I would like to inquire about booking availability and reservations. Could you please assist me?`;
+    message = `Hello Mount Ijen Tour! I would like to inquire about booking availability and reservations. Could you please assist me?`;
   } else if (subAction === "custom_trip") {
-    message = `Hello Ijen Tour! I would like to inquire about a custom private tour package for my group. Could you please assist me?`;
+    message = `Hello Mount Ijen Tour! I would like to inquire about a custom private tour package for my group. Could you please assist me?`;
   } else if (subAction === "emergency") {
     message = `🆘 EMERGENCY: I need immediate assistance regarding my tour. Please contact me as soon as possible.`;
   } else if (subAction === "complaint") {
-    message = `Hello Ijen Tour Team, I would like to share feedback regarding my tour experience.`;
+    message = `Hello Mount Ijen Tour Team, I would like to share feedback regarding my tour experience.`;
   } else {
-    message = `Hello Ijen Tour! I have some questions regarding ${topic}. Could you please assist me?`;
+    message = `Hello Mount Ijen Tour! I have some questions regarding ${topic}. Could you please assist me?`;
   }
 
   const whatsappLink = getWhatsAppLink(message);
@@ -824,8 +824,8 @@ function deriveKeywordsFromSubAction(
     best_season: ["season", "best time", "month", "weather", "dry season", "when to visit"],
     volcanic_alert: ["volcanic", "alert", "status", "pvmbg", "crater", "closed", "activity"],
 
-    // About Ijen Tour
-    who_we_are: ["about", "company", "team", "ijen tour", "profile"],
+    // About Mount Ijen Tour
+    who_we_are: ["about", "company", "team", "mount ijen tour", "profile"],
     our_services: ["service", "services", "tour operator", "trips"],
     why_choose_us: ["choose", "best", "why", "advantage", "licensed"],
     company_location: ["location", "address", "office", "where", "licin"],

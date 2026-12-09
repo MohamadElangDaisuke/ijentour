@@ -16,7 +16,7 @@ export default function ExperienceSections() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative isolate overflow-hidden bg-white dark:bg-secondary-900 px-4 sm:px-8 py-20 sm:py-24 lg:py-28 text-secondary-950 dark:text-white"
+      className="relative isolate overflow-hidden bg-secondary-50 dark:bg-[#0E1E24] px-4 sm:px-8 py-20 sm:py-24 lg:py-28 text-secondary-950 dark:text-white"
     >
       <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full md:w-1/2">
         <Image
@@ -45,7 +45,7 @@ export default function ExperienceSections() {
             return (
               <div
                 key={stepItem.step}
-                className="overflow-hidden rounded-2xl border border-secondary-200/80 dark:border-secondary-800 bg-secondary-50/70 dark:bg-secondary-950/80 shadow-2xs transition-all duration-200"
+                className="overflow-hidden rounded-2xl border border-secondary-200/80 dark:border-secondary-800 bg-secondary-50/70 dark:bg-[#152B31]/80 shadow-2xs transition-all duration-200"
               >
                 <button
                   type="button"

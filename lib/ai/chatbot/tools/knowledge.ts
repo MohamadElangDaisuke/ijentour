@@ -1,5 +1,5 @@
 /**
- * Official Ijen Tour Knowledge Base
+ * Official Mount Ijen Tour Knowledge Base
  * Authoritative facts, safety protocols, hiking requirements, and policies.
  */
 
@@ -48,7 +48,7 @@ export const OFFICIAL_KNOWLEDGE_BASE: KnowledgeItem[] = [
     summary:
       "Essential clothing and safety gear for cold mountain temperatures and volcanic gases.",
     details: [
-      "Safety gear: Certified respirator gas mask with activated sulfur dioxide (SO2) filters and eye goggles (included in Ijen Tour packages).",
+      "Safety gear: Certified respirator gas mask with activated sulfur dioxide (SO2) filters and eye goggles (included in Mount Ijen Tour packages).",
       "Lighting: Headlamp or high-power flashlight (essential for night hiking).",
       "Clothing: Warm layered jacket, fleece/windbreaker, long trekking pants, beanie/warm hat, and gloves (night temperatures drop to 8-12°C).",
       "Footwear: Sturdy trekking boots or sport shoes with deep grip (gravel/dust trail).",
@@ -94,7 +94,7 @@ export const OFFICIAL_KNOWLEDGE_BASE: KnowledgeItem[] = [
       "Reservations can be placed online through the website booking form or direct WhatsApp consultation.",
       "Custom itineraries (multi-day combinations with Bromo, Baluran, Tumpak Sewu, or Sukamade) can be tailored via WhatsApp.",
       "If Mount Ijen is officially closed due to high volcanic activity (status Level 3/4) or severe weather by BKSDA, rescheduling or refund according to policy is guaranteed.",
-      "Contact WhatsApp customer service (+62 822-6817-7188) for immediate assistance, date changes, or group discounts.",
+      "Contact WhatsApp customer service (+62 851-1701-5961) for immediate assistance, date changes, or group discounts.",
     ],
     keywords: ["booking", "pesan", "pembatalan", "cancel", "refund", "reschedule", "kebijakan", "custom trip", "wa", "whatsapp"],
   },

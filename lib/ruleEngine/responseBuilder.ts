@@ -38,8 +38,8 @@ export function buildChatbotResponse(
     const waLink = getWhatsAppLink(WhatsAppTemplates.generalInquiry("General Tour Assistance"));
     const message =
       language === "id"
-        ? `Maaf, saya hanya dapat membantu informasi seputar layanan Ijen Tour, seperti paket wisata, harga, destinasi, FAQ, dan panduan perjalanan. Silakan ajukan pertanyaan terkait layanan kami, atau [hubungi tim kami via WhatsApp](${waLink}) jika membutuhkan bantuan lebih lanjut.`
-        : `Sorry, I can only help with Ijen Tour services, including tour packages, prices, destinations, FAQs, and travel information. Please ask a question related to our services, or [contact our team through WhatsApp](${waLink}) if you need further assistance.`;
+        ? `Maaf, saya hanya dapat membantu informasi seputar layanan Mount Ijen Tour, seperti paket wisata, harga, destinasi, FAQ, dan panduan perjalanan. Silakan ajukan pertanyaan terkait layanan kami, atau [hubungi tim kami via WhatsApp](${waLink}) jika membutuhkan bantuan lebih lanjut.`
+        : `Sorry, I can only help with Mount Ijen Tour services, including tour packages, prices, destinations, FAQs, and travel information. Please ask a question related to our services, or [contact our team through WhatsApp](${waLink}) if you need further assistance.`;
 
     return {
       success: true,
@@ -76,8 +76,8 @@ export function buildChatbotResponse(
   if (intent === "GREETING") {
     const message =
       language === "id"
-        ? `Halo! Selamat datang di **Ijen Tour**. Saya siap membantu Anda dengan informasi paket wisata, harga resmi, durasi, jadwal Blue Fire, dan rekomendasi trip.\n\nApa yang ingin Anda tanyakan tentang trip kami?`
-        : `Hello! Welcome to **Ijen Tour**. I am here to assist you with tour package details, official pricing, duration, Blue Fire schedules, and trip recommendations.\n\nWhat would you like to know about our tours?`;
+        ? `Halo! Selamat datang di **Mount Ijen Tour**. Saya siap membantu Anda dengan informasi paket wisata, harga resmi, durasi, jadwal Blue Fire, dan rekomendasi trip.\n\nApa yang ingin Anda tanyakan tentang trip kami?`
+        : `Hello! Welcome to **Mount Ijen Tour**. I am here to assist you with tour package details, official pricing, duration, Blue Fire schedules, and trip recommendations.\n\nWhat would you like to know about our tours?`;
 
     return {
       success: true,
@@ -130,8 +130,8 @@ export function buildChatbotResponse(
 
     let message =
       language === "id"
-        ? `Berikut adalah daftar **${livePackages.length} paket wisata resmi Ijen Tour** yang tersedia saat ini:\n\n`
-        : `Here are our current **${livePackages.length} official Ijen Tour packages** available in our catalog:\n\n`;
+        ? `Berikut adalah daftar **${livePackages.length} paket wisata resmi Mount Ijen Tour** yang tersedia saat ini:\n\n`
+        : `Here are our current **${livePackages.length} official Mount Ijen Tour packages** available in our catalog:\n\n`;
 
     livePackages.forEach((pkg, idx) => {
       message += `${idx + 1}. **[${pkg.title}](/packages/${pkg.id})**\n`;
@@ -464,7 +464,7 @@ export function buildChatbotResponse(
     if (language === "id") {
       message = maxBudget
         ? `Berikut adalah rekomendasi paket wisata sesuai budget Anda (di bawah **IDR ${maxBudget.toLocaleString("id-ID")}**):\n\n`
-        : `Berikut adalah rekomendasi paket wisata terbaik dari Ijen Tour:\n\n`;
+        : `Berikut adalah rekomendasi paket wisata terbaik dari Mount Ijen Tour:\n\n`;
 
       topResults.forEach((pkg, idx) => {
         message += `${idx + 1}. **[${pkg.title}](/packages/${pkg.id})**\n`;
@@ -550,14 +550,14 @@ export function buildChatbotResponse(
   if (intent === "CUSTOM_TRIP_INFO") {
     const message =
       language === "id"
-        ? `### 🧭 **Layanan Custom Trip — Ijen Tour**\n\n` +
+        ? `### 🧭 **Layanan Custom Trip — Mount Ijen Tour**\n\n` +
           `Kami menyediakan layanan **Custom Trip** fleksibel untuk Anda yang ingin menyusun jadwal, destinasi, dan fasilitas sendiri:\n\n` +
           `• 📍 **Pilihan Destinasi**: Kawah Ijen (Blue Fire), Taman Nasional Baluran, De Djawatan, Kawah Wurung, dan Red Island.\n` +
           `• 🚗 **Transportasi**: Pilihan kendaraan MPV standar, Toyota HiAce (grup besar), atau 4WD Jeep.\n` +
           `• 🧭 **Pemandu & Porter**: Pemandu lokal berlisensi dan porter resmi.\n` +
           `• 🎒 **Add-on Tambahan**: Sewa masker gas respirator, senter kepala, hingga troli kawah (trolley taxi).\n\n` +
           `Kunjungi [Custom Trip Builder](/custom-package) untuk merancang rencana perjalanan Anda atau [hubungi tim kami via WhatsApp](${getWhatsAppLink(WhatsAppTemplates.customTourRequest())})!`
-        : `### 🧭 **Custom Trip Services — Ijen Tour**\n\n` +
+        : `### 🧭 **Custom Trip Services — Mount Ijen Tour**\n\n` +
           `We offer flexible **Custom Private Trips** allowing you to design your own itinerary, destinations, and logistics:\n\n` +
           `• 📍 **Select Destinations**: Mount Ijen (Blue Fire), Baluran National Park, De Djawatan Forest, Kawah Wurung, and Red Island.\n` +
           `• 🚗 **Private Transport**: Comfortable MPVs, Toyota HiAce for groups, or 4WD Jeeps.\n` +
@@ -585,14 +585,14 @@ export function buildChatbotResponse(
   if (intent === "BOOKING_PROCEDURE") {
     const message =
       language === "id"
-        ? `### 📋 **Cara Melakukan Pemesanan (Booking) di Ijen Tour**:\n\n` +
+        ? `### 📋 **Cara Melakukan Pemesanan (Booking) di Mount Ijen Tour**:\n\n` +
           `1. **Pilih Paket**: Buka halaman [Daftar Paket](/packages) dan pilih tour yang sesuai kebutuhan Anda.\n` +
           `2. **Tentukan Tanggal & Peserta**: Klik tombol **'Book This Tour'** pada paket yang dipilih, lalu tentukan tanggal keberangkatan dan jumlah peserta.\n` +
           `3. **Lengkapi Data**: Masukkan nama lengkap, nomor WhatsApp aktif, dan lokasi penjemputan di area Banyuwangi.\n` +
           `4. **Dapatkan Kode Booking**: Anda akan menerima kode reservasi resmi sistem (misal: *IJN-2026xxxx*).\n` +
           `5. **Konfirmasi WhatsApp**: Koordinator kami akan menghubungi via WhatsApp untuk konfirmasi kuota pendakian dan petunjuk pembayaran resmi.\n\n` +
           `Butuh bantuan pemesanan segera? [Hubungi Koordinator WhatsApp (+${adminPhone})](${getWhatsAppLink(WhatsAppTemplates.generalInquiry("Booking Assistance"))}).`
-        : `### 📋 **How to Book a Tour with Ijen Tour**:\n\n` +
+        : `### 📋 **How to Book a Tour with Mount Ijen Tour**:\n\n` +
           `1. **Select a Package**: Browse our verified [Tour Packages](/packages) and select the experience you want.\n` +
           `2. **Choose Date & Group Size**: Click **'Book This Tour'**, select your departure date, and specify the number of travelers.\n` +
           `3. **Fill Reservation Details**: Enter your name, WhatsApp number, and hotel pickup location in Banyuwangi.\n` +
@@ -616,12 +616,12 @@ export function buildChatbotResponse(
   if (intent === "POLICIES_INFO") {
     const message =
       language === "id"
-        ? `### 💳 **Kebijakan Pembayaran & Pembatalan Ijen Tour**:\n\n` +
+        ? `### 💳 **Kebijakan Pembayaran & Pembatalan Mount Ijen Tour**:\n\n` +
           `• 🏦 **Metode Pembayaran**: Pembayaran dapat dilakukan via transfer Bank (BCA, Mandiri, BRI) atau metode resmi yang diberikan koordinator saat konfirmasi.\n` +
           `• 🔄 **Kebijakan Pembatalan / Reschedule**: Pengajuan perubahan tanggal (reschedule) dapat dilakukan maksimal H-2 keberangkatan tanpa biaya tambahan (menyesuaikan kuota pendakian BKSDA).\n` +
           `• ⚠️ **Faktor Alam / Penutupan Kawah**: Jika jalur pendakian ditutup resmi oleh otoritas PVMBG/BKSDA karena peningkatan aktivitas vulkanik atau bencana alam, opsi reschedule 100% atau refund sesuai ketentuan akan diberikan.\n\n` +
           `Untuk konfirmasi pembayaran atau pertanyaan kebijakan khusus, silakan [hubungi tim resmi kami](${getWhatsAppLink(WhatsAppTemplates.generalInquiry("Payment and Policy Questions"))}).`
-        : `### 💳 **Payment & Cancellation Policies — Ijen Tour**:\n\n` +
+        : `### 💳 **Payment & Cancellation Policies — Mount Ijen Tour**:\n\n` +
           `• 🏦 **Payment Methods**: Bank transfer (BCA, Mandiri, BRI) or verified payment links provided by our coordinator upon confirmation.\n` +
           `• 🔄 **Reschedule & Cancellation**: Free date rescheduling up to 48 hours before departure, subject to BKSDA climbing permit availability.\n` +
           `• ⚠️ **Force Majeure / Volcanic Closures**: If Mount Ijen is officially closed by PVMBG/BKSDA authorities due to volcanic alerts or extreme weather, you will be offered a 100% free reschedule or refund per official terms.\n\n` +
@@ -690,8 +690,8 @@ export function buildChatbotResponse(
 
     message +=
       language === "id"
-        ? `Informasi di atas diambil langsung dari panduan resmi Ijen Tour. Ada yang ingin Anda tanyakan lebih lanjut?`
-        : `This information is sourced directly from the official Ijen Tour guide. Would you like to know anything else?`;
+        ? `Informasi di atas diambil langsung dari panduan resmi Mount Ijen Tour. Ada yang ingin Anda tanyakan lebih lanjut?`
+        : `This information is sourced directly from the official Mount Ijen Tour guide. Would you like to know anything else?`;
 
     return {
       success: true,

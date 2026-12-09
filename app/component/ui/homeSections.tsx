@@ -209,7 +209,7 @@ export async function TravelResourcesSection() {
     <section
       id="travel-resources"
       aria-labelledby="travel-resources-heading"
-      className="bg-white dark:bg-secondary-900 px-3.5 py-14 sm:px-8 sm:py-20 lg:py-24 w-full min-w-0 max-w-full overflow-hidden"
+      className="bg-white dark:bg-secondary-950 px-3.5 py-14 sm:px-8 sm:py-20 lg:py-24 w-full min-w-0 max-w-full overflow-hidden"
     >
       <div className="mx-auto max-w-7xl w-full min-w-0 max-w-full">
         <div className="mb-8 sm:mb-10 max-w-3xl w-full min-w-0">
@@ -245,9 +245,9 @@ export function CustomTourCtaSection() {
     <section
       id="custom-tour"
       aria-labelledby="custom-tour-heading"
-      className="bg-white dark:bg-secondary-950 px-4 py-16 sm:px-8 sm:py-20 lg:py-24"
+      className="bg-white dark:bg-[#152B31] px-4 py-16 sm:px-8 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-secondary-200 dark:border-secondary-800 bg-secondary-50 dark:bg-secondary-900 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-secondary-200 dark:border-secondary-800 bg-secondary-50 dark:bg-secondary-950 lg:grid-cols-2">
         <div className="relative isolate flex min-h-[380px] items-end overflow-hidden bg-secondary-950 px-6 py-8 sm:min-h-[440px] sm:px-10 sm:py-12 lg:min-h-[500px] lg:px-12">
           <div
             className="pointer-events-none absolute inset-0 z-0 grid grid-cols-3 grid-rows-3 opacity-55"
@@ -261,7 +261,7 @@ export function CustomTourCtaSection() {
           </div>
           <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-secondary-950/90 via-secondary-950/55 to-secondary-950/35" aria-hidden="true" />
           <div className="relative z-20 max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-400">Ijen Tour · Banyuwangi</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-400">Mount Ijen Tour · Banyuwangi</p>
             <h2 id="custom-tour-heading" className="mt-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               Your next journey starts here.
             </h2>

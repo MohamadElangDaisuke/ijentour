@@ -30,7 +30,7 @@ export default function AdminDestinationsPage() {
 
   const loadDestinations = () => {
     setLoading(true);
-    fetch("/api/destinations")
+    fetch("/api/destinations?admin=true")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.destinations) {

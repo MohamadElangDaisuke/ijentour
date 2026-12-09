@@ -224,7 +224,7 @@ export async function POST(request: Request) {
         safetyInfo,
         importantNotes,
         priceNotes,
-        metaTitle: metaTitle || `${title} | Ijen Tour Banyuwangi`,
+        metaTitle: metaTitle || `${title} | Mount Ijen Tour Banyuwangi`,
         metaDescription: metaDescription || shortDescription || description.slice(0, 160),
         ogImage: ogImage || effectiveCover,
         highlights: JSON.stringify(highlights),

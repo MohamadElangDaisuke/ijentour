@@ -22,12 +22,12 @@ const sections = [
   {
     title: "Storage and access",
     content:
-      "Contact messages and booking requests are stored in the application's database and are available to authorized administrators for handling your request. The site also stores your theme preference in your browser's local storage. Storage providers, data locations, and any additional service-provider access should be confirmed by Ijen Tour before this draft is published as its final policy.",
+      "Contact messages and booking requests are stored in the application's database and are available to authorized administrators for handling your request. The site also stores your theme preference in your browser's local storage. Storage providers, data locations, and any additional service-provider access should be confirmed by Mount Ijen Tour before this draft is published as its final policy.",
   },
   {
     title: "Sharing and external services",
     content:
-      "We may need to use the contact details you provide to coordinate your requested trip. If you choose to contact us through WhatsApp or another external service, that service processes information under its own terms and privacy policy. This draft does not establish a complete list of service providers or international data transfers; Ijen Tour should verify and complete those details before publication.",
+      "We may need to use the contact details you provide to coordinate your requested trip. If you choose to contact us through WhatsApp or another external service, that service processes information under its own terms and privacy policy. This draft does not establish a complete list of service providers or international data transfers; Mount Ijen Tour should verify and complete those details before publication.",
   },
   {
     title: "Retention and your requests",
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-400">Draft for review</p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-secondary-950 dark:text-white sm:text-4xl">Privacy Policy</h1>
         <p className="mt-4 rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-relaxed text-secondary-800 dark:border-primary-500/30 dark:bg-primary-500/10 dark:text-secondary-200">
-          This draft is based on the information currently visible in the application. Ijen Tour should review and complete it, especially the provider, retention, and legal-contact details, before treating it as its official privacy policy.
+          This draft is based on the information currently visible in the application. Mount Ijen Tour should review and complete it, especially the provider, retention, and legal-contact details, before treating it as its official privacy policy.
         </p>
         <div className="mt-10 space-y-8">
           {sections.map(({ title, content }) => (

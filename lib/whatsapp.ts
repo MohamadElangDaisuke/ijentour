@@ -9,7 +9,7 @@ export function getAdminWhatsAppNumber(): string {
     process.env.NEXT_PUBLIC_ADMIN_WHATSAPP_NUMBER ||
     process.env.ADMIN_WHATSAPP_NUMBER ||
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ||
-    "6282268177188";
+    "6285117015961";
 
   // Clean non-digit characters
   return envNumber.replace(/[^0-9]/g, "");
@@ -43,10 +43,10 @@ export function getWhatsAppLink(message?: string, customPhone?: string): string 
  */
 export const WhatsAppTemplates = {
   generalInquiry: (topic: string = "Tour Packages") =>
-    `Hello Ijen Tour Admin, I would like to inquire about ${topic}. Could you please share the schedule and availability details?`,
+    `Hello Mount Ijen Tour Admin, I would like to inquire about ${topic}. Could you please share the schedule and availability details?`,
 
   bookTrip: (tripTitle: string, price?: string, date?: string, pax?: number) => {
-    let msg = `Hello Ijen Tour Admin, I would like to book the "${tripTitle}" package`;
+    let msg = `Hello Mount Ijen Tour Admin, I would like to book the "${tripTitle}" package`;
     if (price) msg += ` (${price})`;
     if (date) msg += ` for departure date ${date}`;
     if (pax) msg += ` for ${pax} person(s)`;
@@ -55,10 +55,10 @@ export const WhatsAppTemplates = {
   },
 
   checkBookingStatus: (bookingCode: string) =>
-    `Hello Ijen Tour Admin, I would like to confirm my reservation with Booking Code: ${bookingCode}.`,
+    `Hello Mount Ijen Tour Admin, I would like to confirm my reservation with Booking Code: ${bookingCode}.`,
 
   customTourRequest: () =>
-    `Hello Ijen Tour Team, I would like to inquire about a custom private tour package for a family/corporate group.`,
+    `Hello Mount Ijen Tour Team, I would like to inquire about a custom private tour package for a family/corporate group.`,
 };
 
 export interface TourBookingInquiryData {
@@ -79,7 +79,7 @@ export interface TourBookingInquiryData {
 export function createTourBookingWhatsAppMessage(data: TourBookingInquiryData): string {
   const parts = [
     `*BOOK YOUR TOUR - RESERVATION INQUIRY*`,
-    `Hello Ijen Tour Banyuwangi Team, I would like to make a tour booking with the following details:`,
+    `Hello Mount Ijen Tour Banyuwangi Team, I would like to make a tour booking with the following details:`,
     ``,
     `👤 *Full Name*: ${data.fullName.trim()}`,
     `🌍 *Nationality*: ${data.nationality.trim()}`,

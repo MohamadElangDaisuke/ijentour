@@ -8,9 +8,9 @@ export const APP_NAME = "Mount Ijen Tour";
 export const APP_TAGLINE = "Discover the Mystical Blue Fire & East Java Wonders";
 export const APP_DESCRIPTION =
   "Official tour operator for Mount Ijen Crater, Blue Fire expeditions, Baluran National Park, and Mount Bromo adventures in Banyuwangi, East Java.";
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://mountijentour.vercel.app";
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.mountijentour.com";
 
-export const OFFICIAL_PHONE = "+62 822-6817-7188";
+export const OFFICIAL_PHONE = "+62 851-1701-5961";
 export const OFFICIAL_EMAIL = "info@mountijentour.com";
 export const OFFICIAL_ADDRESS =
   "Jl. Raya Ijen No. 45, Licin, Banyuwangi, Jawa Timur 68454, Indonesia";
@@ -20,7 +20,7 @@ export const OFFICIAL_ADDRESS =
  */
 export const OFFICIAL_SOCIAL_LINKS = {
   whatsapp: getWhatsAppLink(WhatsAppTemplates.generalInquiry()),
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/alyaanvi",
+  instagram: "https://www.instagram.com/mountijentour?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==",
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://facebook.com/mountijentour",
   youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/@mountijentour",
   tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://tiktok.com/@mountijentour",

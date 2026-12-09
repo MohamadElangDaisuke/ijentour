@@ -226,13 +226,13 @@ export default function AdminNotificationsPage() {
               const badgeColor = isBooking
                 ? "bg-amber-100 text-amber-800 border-amber-200"
                 : isContact
-                  ? "bg-sky-100 text-sky-800 border-sky-200"
+                  ? "bg-sky-100 text-sky-800 border-sky-200 dark:bg-secondary-900/40 dark:text-secondary-200 dark:border-secondary-700"
                   : "bg-purple-100 text-purple-800 border-purple-200";
 
               const iconBg = isBooking
                 ? "bg-amber-500/10 text-amber-600 border-amber-200"
                 : isContact
-                  ? "bg-sky-500/10 text-sky-600 border-sky-200"
+                  ? "bg-sky-500/10 text-sky-600 border-sky-200 dark:bg-secondary-900/40 dark:text-secondary-200 dark:border-secondary-700"
                   : "bg-purple-500/10 text-purple-600 border-purple-200";
 
               return (

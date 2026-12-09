@@ -5,18 +5,53 @@ import { defaultDestinations } from "@/app/lib/destinationsStorage";
 import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const adminRequest = new URL(request.url).searchParams.get("admin") === "true";
+
   try {
-    const destinations = await prisma.destination.findMany({
+    if (adminRequest && !(await requireAdmin(request))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized. Please login as an administrator." },
+        { status: 401 }
+      );
+    }
+
+    let destinations = await prisma.destination.findMany({
       orderBy: { sortOrder: "asc" },
     });
 
-    if (destinations.length === 0) {
+    if (adminRequest && destinations.length === 0) {
+      await prisma.destination.createMany({
+        data: defaultDestinations.map((destination, index) => ({
+          id: destination.id,
+          name: destination.name,
+          slug: destination.slug || createSlug(destination.name),
+          description: destination.description,
+          image: destination.image,
+          tag: destination.tag || "Destination",
+          isFeatured: true,
+          sortOrder: index,
+        })),
+        skipDuplicates: true,
+      });
+      destinations = await prisma.destination.findMany({
+        orderBy: { sortOrder: "asc" },
+      });
+    }
+
+    if (destinations.length === 0 && !adminRequest) {
       return NextResponse.json({ success: true, destinations: defaultDestinations });
     }
 
     return NextResponse.json({ success: true, destinations });
   } catch (error: any) {
+    if (adminRequest) {
+      console.error("GET /api/destinations admin bootstrap failed:", error);
+      return NextResponse.json(
+        { success: false, error: "Failed to load destinations." },
+        { status: 500 }
+      );
+    }
     console.warn("GET /api/destinations fallback used:", error?.message || error);
     return NextResponse.json({ success: true, destinations: defaultDestinations });
   }

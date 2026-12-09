@@ -6,7 +6,16 @@ import { requireAdmin } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
 export async function GET(request: Request) {
+  const adminRequest = new URL(request.url).searchParams.get("admin") === "true";
+
   try {
+    if (adminRequest && !(await requireAdmin(request))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized. Please login as an administrator." },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category");
 
@@ -15,17 +24,47 @@ export async function GET(request: Request) {
       where.category = category;
     }
 
-    const posts = await prisma.blogPost.findMany({
+    let posts = await prisma.blogPost.findMany({
       where,
       orderBy: { createdAt: "desc" },
     });
 
-    if (posts.length === 0) {
+    if (adminRequest && (await prisma.blogPost.count()) === 0) {
+      await prisma.blogPost.createMany({
+        data: defaultArticles.map((article, index) => ({
+          id: article.id,
+          title: article.title,
+          slug: article.slug || `${createSlug(article.title)}-${index + 1}`,
+          category: article.category,
+          excerpt: article.excerpt,
+          content: article.content || "",
+          image: article.image,
+          date: article.date,
+          readTime: article.readTime,
+          author: article.author || "Ijen Expedition Team",
+          isFeatured: Boolean(article.isFeatured),
+        })),
+        skipDuplicates: true,
+      });
+      posts = await prisma.blogPost.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+      });
+    }
+
+    if (posts.length === 0 && !adminRequest) {
       return NextResponse.json({ success: true, articles: defaultArticles });
     }
 
     return NextResponse.json({ success: true, articles: posts });
   } catch (error: any) {
+    if (adminRequest) {
+      console.error("GET /api/articles admin bootstrap failed:", error);
+      return NextResponse.json(
+        { success: false, error: "Failed to load articles." },
+        { status: 500 }
+      );
+    }
     console.warn("GET /api/articles fallback used:", error?.message || error);
     return NextResponse.json({ success: true, articles: defaultArticles });
   }

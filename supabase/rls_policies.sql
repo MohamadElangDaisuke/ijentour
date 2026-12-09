@@ -1,6 +1,6 @@
 -- ==============================================================================
 -- SUPABASE POSTGRESQL - ROW LEVEL SECURITY (RLS) & POLICIES
--- Project: Ijen Tour Fullstack
+-- Project: Mount Ijen Tour Fullstack
 -- ==============================================================================
 --
 -- ARSITEKTUR KEAMANAN:

@@ -326,7 +326,7 @@ export default function DestinationForm({
           {/* Card 3: Foto Cover Destinasi */}
           <div className="bg-white rounded-3xl p-5 sm:p-7 border border-secondary-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-secondary-100">
-              <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 inline-flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 dark:bg-secondary-900 dark:text-secondary-200 inline-flex items-center justify-center shrink-0">
                 <ImageIcon className="w-4 h-4 shrink-0" />
               </div>
               <div>

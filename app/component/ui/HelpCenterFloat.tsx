@@ -186,7 +186,7 @@ export default function HelpCenterFloat() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 15 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            aria-label="Ijen Tour Official Help Center"
+            aria-label="Mount Ijen Tour Official Help Center"
             className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end"
           >
         {/* Help Center Panel (Shadcn Popover / Card Style) */}
@@ -338,7 +338,7 @@ export default function HelpCenterFloat() {
     )}
   </AnimatePresence>
 
-      {/* Full Ijen Tour Assistant Window */}
+      {/* Full Mount Ijen Tour Assistant Window */}
       <TravelAssistantModal
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}

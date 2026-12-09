@@ -20,7 +20,7 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    name: "Ijen Tour",
+    name: "Mount Ijen Tour",
     description: "Mount Ijen Crater tour packages in Banyuwangi, rare blue fire phenomenon, and top natural destinations in East Java with licensed local guides.",
     areaServed: {
       "@type": "City",
@@ -49,7 +49,7 @@ export default function Home() {
       {/* 2. Featured Tours */}
       <Packages />
 
-      {/* 3. Why Choose Ijen Tour */}
+      {/* 3. Why Choose Mount Ijen Tour */}
       <ChooseUs />
 
       {/* 4. Get Inspired - Destination Carousel */}

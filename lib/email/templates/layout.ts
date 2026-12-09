@@ -138,7 +138,7 @@ export function emailLayout(options: {
           <!-- Footer -->
           <div class="footer">
             <p style="margin: 0 0 8px 0; font-weight: 600; color: #475569;">Mount Ijen Tour Expedition Management</p>
-            <p style="margin: 0 0 8px 0;">Banyuwangi, East Java, Indonesia • WhatsApp: +62 821-4289-9803</p>
+            <p style="margin: 0 0 8px 0;">Banyuwangi, East Java, Indonesia • WhatsApp: +62 851-1701-5961</p>
             <p style="margin: 0; color: #94A3B8;">&copy; ${currentYear} Mount Ijen Tour. All rights reserved.</p>
           </div>
         </div>

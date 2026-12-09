@@ -51,7 +51,7 @@ export default function TestimonialSection() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65 }}
       aria-labelledby="testimonial-heading"
-      className="relative w-full overflow-hidden bg-secondary-50 dark:bg-secondary-900 px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
+      className="relative w-full overflow-hidden bg-secondary-50 dark:bg-[#152B31] px-4 py-20 sm:px-8 sm:py-24 lg:py-28"
     >
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <div className="text-center lg:text-left mx-auto lg:mx-0">

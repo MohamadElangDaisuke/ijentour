@@ -142,10 +142,10 @@ export default function AdminEmailSettingsPage() {
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-500/10 dark:bg-secondary-900/40 text-blue-600 dark:text-secondary-300 flex items-center justify-center">
                     <Mail className="w-6 h-6" />
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-secondary-900/40 dark:text-secondary-200 dark:border-secondary-700 border border-blue-200">
                     Sender Verified
                   </span>
                 </div>
@@ -289,7 +289,7 @@ export default function AdminEmailSettingsPage() {
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider inline-block ${isSuper
                                 ? "bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300 border border-purple-300"
-                                : "bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-300"
+                                : "bg-blue-100 text-blue-800 dark:bg-secondary-900/40 dark:text-secondary-200 dark:border-secondary-700 border border-blue-300"
                               }`}
                           >
                             {isSuper ? "Super Admin" : "Admin"}

@@ -16,7 +16,7 @@ export const defaultExperienceSteps: ExperienceStep[] = [
     step: '02',
     title: 'Quick & Easy Booking',
     description: 'Book online via our website in under 2 minutes or chat directly with our team on WhatsApp for custom private itineraries.',
-    colorClass: 'bg-teal-100 text-teal-800'
+    colorClass: 'bg-teal-100 text-teal-800 dark:bg-secondary-800 dark:text-secondary-100'
   },
   {
     step: '03',
@@ -28,6 +28,6 @@ export const defaultExperienceSteps: ExperienceStep[] = [
     step: '04',
     title: 'Witness the Magical Blue Fire',
     description: 'Hike with licensed local guides to witness the rare natural Blue Fire phenomenon and the world\'s most acidic turquoise crater lake.',
-    colorClass: 'bg-secondary-950 text-white'
+    colorClass: 'bg-secondary-950 text-white dark:bg-[#0E1E24]'
   }
 ];

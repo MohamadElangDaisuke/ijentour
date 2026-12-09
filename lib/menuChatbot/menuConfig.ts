@@ -1,6 +1,6 @@
 /**
  * Static menu configuration for the Interactive Menu Chatbot
- * Ijen Tour – 9 categories (A–I), all text in English
+ * Mount Ijen Tour – 9 categories (A–I), all text in English
  * Database as Single Source of Truth: dynamic items delegate to dataService
  */
 
@@ -414,10 +414,10 @@ const weatherCategory: CategoryConfig = {
   ],
 };
 
-// ─── H. About Ijen Tour ───────────────────────────────────────────────────────
+// ─── H. About Mount Ijen Tour ───────────────────────────────────────────────────────
 const aboutCategory: CategoryConfig = {
   id: "about",
-  label: "About Ijen Tour",
+  label: "About Mount Ijen Tour",
   icon: "ℹ️",
   description: "Official company background, operating hours & office details",
   subItems: [

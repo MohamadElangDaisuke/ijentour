@@ -84,7 +84,7 @@ export default function AdminBlogPage() {
   };
 
   const loadArticles = () => {
-    fetch("/api/articles")
+    fetch("/api/articles?admin=true")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.articles) {

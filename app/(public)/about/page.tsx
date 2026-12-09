@@ -55,7 +55,7 @@ export default function AboutPage() {
               More Than Just <span className="text-primary-600 dark:text-primary-400">Tour Guides</span>
             </h2>
             <p className="text-secondary-700 dark:text-secondary-300 leading-relaxed">
-              Based in <span translate="no" className="notranslate">Banyuwangi</span>, Ijen Tour was founded out of a deep passion for our local volcanic landscapes and a desire to share them with travelers worldwide. We are not just a travel agency; we are local residents who know every trail, sunrise vantage, and historic story behind Mount Ijen.
+              Based in <span translate="no" className="notranslate">Banyuwangi</span>, Mount Ijen Tour was founded out of a deep passion for our local volcanic landscapes and a desire to share them with travelers worldwide. We are not just a travel agency; we are local residents who know every trail, sunrise vantage, and historic story behind Mount Ijen.
             </p>
             <p className="text-secondary-700 dark:text-secondary-300 leading-relaxed">
               Our vision is to deliver authentic and sustainable eco-tourism experiences. We are dedicated to empowering local communities—including sulfur miners and licensed regional guides—while protecting Mount Ijen's fragile volcanic environment for generations to come.

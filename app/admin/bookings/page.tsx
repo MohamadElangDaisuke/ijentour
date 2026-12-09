@@ -571,8 +571,8 @@ export default function AdminBookingsPage() {
                   onClick={() => handleUpdateStatus(selectedBooking.id, "COMPLETED")}
                   className={`px-3 py-1.5 rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1 ${
                     selectedBooking.status === "COMPLETED"
-                      ? "bg-sky-600 text-white font-black"
-                      : "bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300"
+                      ? "bg-sky-600 text-white font-black dark:bg-secondary-700"
+                      : "bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-secondary-900/40 dark:text-secondary-200 dark:hover:bg-secondary-800"
                   }`}
                 >
                   <span>Mark Completed</span>

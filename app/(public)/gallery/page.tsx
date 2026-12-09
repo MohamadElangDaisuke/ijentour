@@ -174,7 +174,7 @@ export default function GalleryPage() {
             <div className="p-6 bg-white dark:bg-secondary-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-[11px] font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider">
-                  Ijen Tour Documentation
+                  Mount Ijen Tour Documentation
                 </span>
                 <h3 className="text-xl font-black text-secondary-950 dark:text-white">{selectedPhoto.title}</h3>
                 {(selectedPhoto as any).caption && (

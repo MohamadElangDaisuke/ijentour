@@ -43,7 +43,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="group relative isolate overflow-hidden bg-secondary-50 dark:bg-secondary-950 px-4 pb-14 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:min-h-[calc(100vh-4rem)] lg:flex lg:items-center lg:px-12 lg:py-16"
+      className="group relative isolate overflow-hidden bg-secondary-50 dark:bg-[#0E1E24] px-4 pb-14 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:min-h-[calc(100vh-4rem)] lg:flex lg:items-center lg:px-12 lg:py-16"
     >
       <div className="pointer-events-none absolute right-0 top-0 -z-10 hidden h-136 w-1/2 rounded-bl-[8rem] bg-primary-50 dark:bg-primary-500/10 lg:block" />
 

@@ -12,22 +12,22 @@ const sections = [
   {
     title: "Booking requests",
     content:
-      "Submitting a booking or custom-tour form sends a request to Ijen Tour; it does not by itself confirm availability or a reservation. The team will review the request and communicate the next steps. A booking is confirmed only when Ijen Tour provides confirmation for that request.",
+      "Submitting a booking or custom-tour form sends a request to Mount Ijen Tour; it does not by itself confirm availability or a reservation. The team will review the request and communicate the next steps. A booking is confirmed only when Mount Ijen Tour provides confirmation for that request.",
   },
   {
     title: "Custom tours and pricing",
     content:
-      "Custom-tour requests are reviewed by a travel agent, who prepares and communicates a proposal manually outside the application's automatic calculations. The itinerary, services, and any price become applicable only after they are agreed and confirmed directly with Ijen Tour.",
+      "Custom-tour requests are reviewed by a travel agent, who prepares and communicates a proposal manually outside the application's automatic calculations. The itinerary, services, and any price become applicable only after they are agreed and confirmed directly with Mount Ijen Tour.",
   },
   {
     title: "Payment, changes, and cancellation",
     content:
-      "The application's current information does not establish a complete payment schedule, cancellation terms, refund rules, or change fees. These terms must be provided and agreed for the specific booking before payment or confirmation. Ijen Tour should add its approved policies here before publishing this as a final terms document.",
+      "The application's current information does not establish a complete payment schedule, cancellation terms, refund rules, or change fees. These terms must be provided and agreed for the specific booking before payment or confirmation. Mount Ijen Tour should add its approved policies here before publishing this as a final terms document.",
   },
   {
     title: "Travel information and access",
     content:
-      "Travel plans may be affected by weather, safety conditions, destination access rules, or decisions by local authorities. Confirm current requirements and arrangements with Ijen Tour before departure, and follow instructions from the tour team and relevant local authorities during your trip.",
+      "Travel plans may be affected by weather, safety conditions, destination access rules, or decisions by local authorities. Confirm current requirements and arrangements with Mount Ijen Tour before departure, and follow instructions from the tour team and relevant local authorities during your trip.",
   },
   {
     title: "Questions",
@@ -43,7 +43,7 @@ export default function TermsPage() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-600 dark:text-primary-400">Draft for review</p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-secondary-950 dark:text-white sm:text-4xl">Terms of Service</h1>
         <p className="mt-4 rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-relaxed text-secondary-800 dark:border-primary-500/30 dark:bg-primary-500/10 dark:text-secondary-200">
-          This is a working draft, not a complete or approved legal agreement. In particular, payment, cancellation, refund, and change policies need confirmation from Ijen Tour before final publication.
+          This is a working draft, not a complete or approved legal agreement. In particular, payment, cancellation, refund, and change policies need confirmation from Mount Ijen Tour before final publication.
         </p>
         <div className="mt-10 space-y-8">
           {sections.map(({ title, content }) => (

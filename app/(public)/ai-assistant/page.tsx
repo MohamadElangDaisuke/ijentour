@@ -16,7 +16,7 @@ export default function AssistantPage() {
         <MessageSquare className="w-8 h-8" />
       </div>
       <h1 className="text-2xl font-black text-secondary-950 dark:text-white mb-2">
-        Ijen Tour Assistant
+        Mount Ijen Tour Assistant
       </h1>
       <p className="text-sm text-secondary-600 dark:text-secondary-300 leading-relaxed mb-6">
         Our official customer assistant is open in the bottom-right window. Explore our tour packages, Blue Fire midnight schedules, pricing, and travel destinations through our interactive menu.

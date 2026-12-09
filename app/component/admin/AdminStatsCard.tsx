@@ -47,9 +47,9 @@ export default function AdminStatsCard({
       border: "hover:border-amber-400/50",
     },
     sky: {
-      bg: "bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400",
-      text: "text-sky-600 dark:text-sky-400",
-      border: "hover:border-sky-400/50",
+      bg: "bg-sky-50 dark:bg-secondary-900/40 text-sky-600 dark:text-secondary-300",
+      text: "text-sky-600 dark:text-secondary-300",
+      border: "hover:border-secondary-400/50",
     },
     purple: {
       bg: "bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400",

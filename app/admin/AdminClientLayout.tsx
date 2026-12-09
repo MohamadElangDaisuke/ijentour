@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import ThemeToggle from "@/app/component/ui/themeToggle";
 import {
@@ -237,7 +238,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
 
   // If on login page, render clean layout without admin chrome
   if (isLoginPage) {
-    return <>{children}</>;
+    return <div className="admin-panel min-h-screen">{children}</div>;
   }
 
   const handleMarkAsRead = async (id: string, link?: string) => {
@@ -265,7 +266,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex antialiased">
+    <div className="admin-panel min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex antialiased">
       {/* 1. DESKTOP STICKY SIDEBAR */}
       <aside
         className={`hidden lg:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 shrink-0 z-30 transition-all duration-300 ease-in-out ${
@@ -281,18 +282,28 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
             }`}
             title="Mount Ijen Tour Management"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-slate-950 font-black text-base shadow-sm shrink-0">
-              IJ
-            </div>
+            <Image
+              src="/images/logo-light.png"
+              alt="Mount Ijen Tour and Trip Organizer"
+              width={621}
+              height={222}
+              className={`w-auto object-contain dark:hidden ${
+                isSidebarCollapsed ? "h-auto w-12" : "h-9 sm:h-10"
+              }`}
+            />
+            <Image
+              src="/images/logo-dark.png"
+              alt="Mount Ijen Tour and Trip Organizer"
+              width={621}
+              height={222}
+              className={`hidden w-auto object-contain dark:block ${
+                isSidebarCollapsed ? "h-auto w-12" : "h-9 sm:h-10"
+              }`}
+            />
             {!isSidebarCollapsed && (
-              <div className="flex flex-col min-w-0">
-                <span className="text-sm font-black tracking-tight text-slate-900 dark:text-white leading-none">
-                  Ijen<span className="text-amber-500">Tour</span>
-                </span>
-                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-widest mt-0.5">
-                  Admin System
-                </span>
-              </div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-400">
+                Admin System
+              </span>
             )}
           </Link>
         </div>
@@ -641,19 +652,29 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
           >
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black text-sm">
-                    IJ
-                  </div>
-                  <div>
-                    <p className="text-sm font-black text-slate-900 dark:text-white leading-none">
-                      Ijen<span className="text-amber-500">Tour</span>
-                    </p>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">
-                      Admin Console
-                    </p>
-                  </div>
-                </div>
+                <Link
+                  href="/admin/dashboard"
+                  className="flex flex-col items-start gap-1"
+                  title="Mount Ijen Tour Management"
+                >
+                  <Image
+                    src="/images/logo-light.png"
+                    alt="Mount Ijen Tour and Trip Organizer"
+                    width={621}
+                    height={222}
+                    className="h-8 w-auto object-contain dark:hidden"
+                  />
+                  <Image
+                    src="/images/logo-dark.png"
+                    alt="Mount Ijen Tour and Trip Organizer"
+                    width={621}
+                    height={222}
+                    className="hidden h-8 w-auto object-contain dark:block"
+                  />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Admin Console
+                  </span>
+                </Link>
                 <button
                   type="button"
                   onClick={closeSidebar}

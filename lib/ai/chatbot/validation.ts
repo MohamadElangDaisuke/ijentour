@@ -56,7 +56,7 @@ export function detectPromptInjection(text: string): { isInjection: boolean; rea
 }
 
 /**
- * Checks if the query is strictly relevant to Ijen Tour services, travel, destinations, or bookings.
+ * Checks if the query is strictly relevant to Mount Ijen Tour services, travel, destinations, or bookings.
  * Allows language feedback/corrections and general knowledge about Mount Ijen.
  */
 export function checkTopicRelevance(text: string): {
@@ -130,11 +130,11 @@ export function checkTopicRelevance(text: string): {
 }
 
 /**
- * Polite standardized fallback messages when customer asks outside the scope of Ijen Tour.
+ * Polite standardized fallback messages when customer asks outside the scope of Mount Ijen Tour.
  * English-only requirement: All customer-facing messages must be in English.
  */
 export function getOffTopicResponse(_language?: "en" | "id"): string {
-  return "I'm here to help with Mount Ijen tours, destinations, travel information, and Ijen Tour services. Could you ask me something related to your trip?";
+  return "I'm here to help with Mount Ijen tours, destinations, travel information, and Mount Ijen Tour services. Could you ask me something related to your trip?";
 }
 
 /**
@@ -181,7 +181,7 @@ export const SINGLE_CHAR_FALLBACK_EN =
   "Could you please provide a little more detail so I can help you?";
 
 export const OUT_OF_TOPIC_RESPONSE_EN =
-  "I'm here to help with Mount Ijen tours, destinations, travel information, and Ijen Tour services. Could you ask me something related to your trip?";
+  "I'm here to help with Mount Ijen tours, destinations, travel information, and Mount Ijen Tour services. Could you ask me something related to your trip?";
 
 export const UNAVAILABLE_INFO_RESPONSE_EN =
   "Sorry, I couldn't find that information in our current website data. Would you like to contact our team through WhatsApp for further assistance?";
@@ -413,7 +413,7 @@ export function validateAndClassifyInput(params: {
       intent: "WEATHER_INQUIRY",
       language: detectedInputLang,
       responseMessage:
-        "As an AI travel assistant, I do not have integration with real-time live weather station sensors today. However, typical weather at Mount Ijen features cool night temperatures between 8°C and 12°C, often dropping lower with summit winds. The dry season (April to October) generally offers clear skies, while the rainy season (November to March) can cause slippery trails and heavier fog. For live summit conditions and daily hiking advisories today, we recommend checking local forecasts or reaching out to our Ijen Tour coordinators on WhatsApp.",
+        "As an AI travel assistant, I do not have integration with real-time live weather station sensors today. However, typical weather at Mount Ijen features cool night temperatures between 8°C and 12°C, often dropping lower with summit winds. The dry season (April to October) generally offers clear skies, while the rainy season (November to March) can cause slippery trails and heavier fog. For live summit conditions and daily hiking advisories today, we recommend checking local forecasts or reaching out to our Mount Ijen Tour coordinators on WhatsApp.",
       suggestedPrompts: ["What should I bring?", "View tour packages", "Contact WhatsApp support"],
     };
   }

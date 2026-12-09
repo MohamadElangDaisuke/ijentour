@@ -671,11 +671,11 @@ export default function PackageForm({ initialData, mode, packageId }: PackageFor
       )}
 
       {/* ENGLISH CONTENT GUIDANCE */}
-      <div className="p-4 bg-blue-50/80 dark:bg-blue-950/35 border border-blue-200/90 dark:border-blue-800/60 text-blue-950 dark:text-blue-100 rounded-2xl text-xs flex items-start gap-3">
-        <Globe className="w-4 h-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
+      <div className="p-4 bg-blue-50/80 dark:bg-secondary-900/35 border border-blue-200/90 dark:border-secondary-700/60 text-blue-950 dark:text-secondary-100 rounded-2xl text-xs flex items-start gap-3">
+        <Globe className="w-4 h-4 shrink-0 text-blue-600 dark:text-secondary-300 mt-0.5" />
         <div className="space-y-0.5">
           <p className="font-bold">English Public Content Guidance</p>
-          <p className="text-blue-800 dark:text-blue-200 leading-relaxed">
+          <p className="text-blue-800 dark:text-secondary-200 leading-relaxed">
             Please manually enter all public-facing package content in clear, natural English (package title, descriptions, itinerary, inclusions, exclusions, highlights, packing list, add-ons, FAQs, and SEO metadata). Database content is displayed directly to visitors without automatic translation.
           </p>
         </div>

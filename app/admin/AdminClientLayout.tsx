@@ -338,7 +338,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                     title={isSidebarCollapsed ? item.label : undefined}
                     className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-150 group ${
                       isActive
-                        ? "bg-amber-500 text-slate-950 shadow-sm shadow-amber-500/20 font-extrabold"
+                        ? "bg-amber-500 dark:bg-primary-500 text-slate-950 dark:text-secondary-950 shadow-sm shadow-amber-500/20 dark:shadow-primary-500/20 font-extrabold"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60"
                     } ${isSidebarCollapsed ? "justify-center px-0" : ""}`}
                   >
@@ -395,7 +395,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
               isSidebarCollapsed ? "justify-center p-2" : ""
             }`}
           >
-            <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-black text-xs flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/15 dark:bg-primary-500/15 border border-amber-500/30 dark:border-primary-500/30 text-amber-600 dark:text-primary-400 font-black text-xs flex items-center justify-center shrink-0">
               {currentAdmin?.name ? currentAdmin.name.substring(0, 2).toUpperCase() : "AD"}
             </div>
             {!isSidebarCollapsed && (
@@ -407,7 +407,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                   <span
                     className={`inline-block text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.2 rounded ${
                       currentAdmin?.role === "SUPER_ADMIN"
-                        ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                        ? "bg-amber-500/20 dark:bg-primary-500/20 text-amber-600 dark:text-primary-400 border border-amber-500/30 dark:border-primary-500/30"
                         : "text-slate-400"
                     }`}
                   >
@@ -439,7 +439,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
             <div className="hidden sm:flex flex-col min-w-0">
               {currentPath === "/admin/dashboard" ? (
                 <>
-                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider leading-none">
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-primary-400 uppercase tracking-wider leading-none">
                     Overview
                   </span>
                   <span className="text-sm font-black text-slate-900 dark:text-white truncate">
@@ -448,7 +448,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                 </>
               ) : (
                 <>
-                  <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider leading-none">
+                  <span className="text-[10px] font-bold text-amber-600 dark:text-primary-400 uppercase tracking-wider leading-none">
                     {currentPageInfo.category}
                   </span>
                   <span className="text-sm font-black text-slate-900 dark:text-white truncate">
@@ -466,7 +466,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
               <input
                 type="text"
                 placeholder="Quick search bookings, tours..."
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary-500"
               />
             </div>
           </div>
@@ -480,7 +480,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition"
               title="Open public website in a new tab"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-amber-500" />
+              <ExternalLink className="w-3.5 h-3.5 text-amber-500 dark:text-primary-500" />
               <span>Public Website</span>
             </Link>
 
@@ -546,7 +546,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                   <Link
                     href="/admin/notifications"
                     onClick={() => setIsNotifOpen(false)}
-                    className="block text-center py-2.5 text-xs font-black text-amber-600 hover:text-amber-700 dark:text-amber-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 uppercase tracking-wider"
+                    className="block text-center py-2.5 text-xs font-black text-amber-600 hover:text-amber-700 dark:text-primary-400 dark:hover:text-primary-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 uppercase tracking-wider"
                   >
                     View All Notifications →
                   </Link>
@@ -561,7 +561,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                 className="flex items-center gap-2 p-1 sm:p-1.5 pr-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 aria-label="User profile menu"
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500 dark:bg-primary-500 text-slate-950 font-black text-xs flex items-center justify-center">
                   {currentAdmin?.name ? currentAdmin.name.substring(0, 1).toUpperCase() : "A"}
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
@@ -570,7 +570,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                   </span>
                   <span
                     className={`text-[9px] font-bold leading-none mt-1 ${
-                      currentAdmin?.role === "SUPER_ADMIN" ? "text-amber-500 font-extrabold" : "text-slate-400"
+                      currentAdmin?.role === "SUPER_ADMIN" ? "text-amber-500 dark:text-primary-500 font-extrabold" : "text-slate-400"
                     }`}
                   >
                     {currentAdmin?.role === "SUPER_ADMIN" ? "Super Admin" : "Administrator"}
@@ -706,7 +706,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                           onClick={closeSidebar}
                           className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
                             isActive
-                              ? "bg-amber-500 text-slate-950 font-extrabold shadow-sm"
+                              ? "bg-amber-500 dark:bg-primary-500 text-slate-950 dark:text-secondary-950 font-extrabold shadow-sm"
                               : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                           }`}
                         >
@@ -727,7 +727,7 @@ export default function AdminClientLayout({ children }: { children: React.ReactN
                 onClick={closeSidebar}
                 className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               >
-                <ExternalLink className="w-4 h-4 text-amber-500" />
+                <ExternalLink className="w-4 h-4 text-amber-500 dark:text-primary-500" />
                 <span>Visit Public Site</span>
               </Link>
               <button

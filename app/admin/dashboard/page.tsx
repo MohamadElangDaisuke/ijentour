@@ -430,14 +430,14 @@ export default function AdminDashboardPage() {
               className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-400/60 transition flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FBA102] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-primary-500/10 text-[#FBA102] dark:text-primary-400 flex items-center justify-center shrink-0">
                   <Ticket className="w-5 h-5" />
                 </div>
                 {/* Mini Sparkline */}
                 <svg className="w-20 h-6 overflow-visible" viewBox="0 0 72 24">
                   <polyline
                     fill="none"
-                    stroke="#FBA102"
+                    stroke="var(--primary-500)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -564,7 +564,7 @@ export default function AdminDashboardPage() {
                     <span className="text-slate-600">Previous</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-[#FBA102]" />
+                    <span className="w-2.5 h-2.5 rounded-sm bg-primary-500" />
                     <span className="text-slate-900 font-bold">Current</span>
                   </div>
                 </div>
@@ -600,7 +600,7 @@ export default function AdminDashboardPage() {
                     <span className="text-[10px] text-slate-400 font-semibold block uppercase">
                       {activeHoveredBar.label} ({activeHoveredBar.currentDateRange})
                     </span>
-                    <span className="text-amber-400 font-black text-sm">
+                    <span className="text-amber-400 dark:text-primary-400 font-black text-sm">
                       Current: {activeHoveredBar.currentCount} Bookings
                     </span>
                     <span className="text-[10px] text-slate-300 block">
@@ -652,9 +652,9 @@ export default function AdminDashboardPage() {
                           style={{ height: `${Math.max(curHeightPct, 6)}%` }}
                           className={`w-3.5 sm:w-5 max-w-[20px] rounded-t-md transition-all duration-200 ${
                             pt.currentCount > 0
-                              ? "bg-[#FBA102] group-hover:bg-[#E07A00]"
+                              ? "bg-primary-500 group-hover:bg-[#E07A00] dark:group-hover:bg-primary-400"
                               : "bg-slate-200"
-                          } ${isHovered ? "ring-2 ring-amber-400/50 shadow-sm" : ""}`}
+                          } ${isHovered ? "ring-2 ring-amber-400/50 dark:ring-primary-400/50 shadow-sm" : ""}`}
                         />
                       </div>
 
@@ -740,7 +740,7 @@ export default function AdminDashboardPage() {
                           {/* Customer */}
                           <td className="py-3.5">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-7 h-7 rounded-full bg-slate-900 text-amber-400 text-[10px] font-black flex items-center justify-center shrink-0">
+                              <div className="w-7 h-7 rounded-full bg-slate-900 text-amber-400 dark:text-primary-400 text-[10px] font-black flex items-center justify-center shrink-0">
                                 {customerInitials}
                               </div>
                               <div className="min-w-0">
@@ -993,7 +993,7 @@ export default function AdminDashboardPage() {
                   cy="80"
                   r="62"
                   fill="transparent"
-                  stroke="#FBA102"
+                  stroke="var(--primary-500)"
                   strokeWidth="16"
                   strokeDasharray={`${(stats.completionRate / 100) * 389.55} 389.55`}
                   strokeLinecap="round"
@@ -1141,7 +1141,7 @@ export default function AdminDashboardPage() {
               </button>
               <Link
                 href="/admin/bookings"
-                className="px-4 py-2 rounded-xl bg-[#FBA102] hover:bg-[#E07A00] text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#FBA102] dark:bg-primary-500 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Open Full Booking Desk</span>
                 <ArrowRight className="w-3.5 h-3.5" />

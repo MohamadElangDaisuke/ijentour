@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 const themeStorageKey = 'mountijentour-theme';
 const legacyThemeStorageKey = 'ijentour-theme';
@@ -13,15 +14,23 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme;
 }
 
+function isPublicSubpage(pathname: string) {
+  return pathname !== '/' && !pathname.startsWith('/admin');
+}
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const savedTheme = (window.localStorage.getItem(themeStorageKey) || window.localStorage.getItem(legacyThemeStorageKey)) as Theme | null;
-    const nextTheme: Theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+    const publicSubpage = isPublicSubpage(pathname);
+    const defaultTheme: Theme = publicSubpage ? 'dark' : 'light';
+    const nextTheme: Theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : defaultTheme;
 
     setTheme(nextTheme);
+    document.documentElement.classList.toggle('public-subpage', publicSubpage);
     applyTheme(nextTheme);
     setMounted(true);
 
@@ -31,7 +40,7 @@ export default function ThemeToggle() {
 
     window.addEventListener('mountijentour-theme-change' as any, handleThemeEvent);
     return () => window.removeEventListener('mountijentour-theme-change' as any, handleThemeEvent);
-  }, []);
+  }, [pathname]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';

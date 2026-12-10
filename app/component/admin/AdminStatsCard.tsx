@@ -27,9 +27,9 @@ export default function AdminStatsCard({
   const displayLabel = label || title || "";
   const themeClasses: Record<StatTheme, { bg: string; text: string; border: string }> = {
     gold: {
-      bg: "bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400",
-      text: "text-amber-600 dark:text-amber-400",
-      border: "hover:border-amber-400/50",
+      bg: "bg-amber-50 dark:bg-primary-950/40 text-amber-600 dark:text-primary-400",
+      text: "text-amber-600 dark:text-primary-400",
+      border: "hover:border-amber-400/50 dark:hover:border-primary-400/50",
     },
     teal: {
       bg: "bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400",

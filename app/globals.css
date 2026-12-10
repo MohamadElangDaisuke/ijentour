@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant hover {
+  @media (hover: hover) {
+    &:where(button):hover {
+      @slot;
+    }
+  }
+}
+@custom-variant group-hover {
+  @media (hover: hover) {
+    &:is(:where(button.group):hover *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   --background: var(--color-secondary-50);
@@ -205,7 +219,19 @@ button, input, textarea, select, optgroup {
   --muted-foreground: #A3A3A3;
   --border: #242424;
   --input: #0B0B0B;
-  --ring: #363636;
+  --ring: #5CAEB4;
+  --primary: #419299;
+  --primary-50: #F1FAFA;
+  --primary-100: #DCF1F1;
+  --primary-200: #BEE2E3;
+  --primary-300: #91CCCF;
+  --primary-400: #5CAEB4;
+  --primary-500: #419299;
+  --primary-600: #387882;
+  --primary-700: #33636B;
+  --primary-800: #30535A;
+  --primary-900: #2C464D;
+  --primary-950: #1F383F;
   --secondary: #525252;
   --secondary-50: #F5F5F5;
   --secondary-100: #E5E5E5;
@@ -247,61 +273,78 @@ button, input, textarea, select, optgroup {
   color: #f1fafa;
 }
 
-/* Fallback surface overrides only when element lacks explicit dark:bg-* and isn't hovered/focused */
-.dark :where(.bg-secondary-50, .bg-secondary-50\/40, .bg-secondary-50\/50, .bg-secondary-50\/60, .bg-secondary-50\/70, .bg-secondary-50\/80, .bg-secondary-50\/90):not([class*="dark:bg-"]):not(:hover):not(:focus) {
+/* Keep public subpage surfaces close to the landing hero's deep teal palette. */
+.dark.public-subpage {
+  --secondary-950: #0e1e24;
+  --secondary-900: #152b31;
+  --secondary-800: #11242a;
+  --secondary-700: #1b363d;
+  --surface: #152b31;
+  --surface-secondary: #11242a;
+  --surface-elevated: #1b363d;
+  --input: #11242a;
+  --muted: #11242a;
+}
+
+.dark.public-subpage button[class~="dark:hover:bg-secondary-600"]:hover {
+  background-color: #24464d;
+}
+
+/* Fallback surfaces unless explicit dark:bg-* exists; preserve hovered-button and focus states */
+.dark :where(.bg-secondary-50, .bg-secondary-50\/40, .bg-secondary-50\/50, .bg-secondary-50\/60, .bg-secondary-50\/70, .bg-secondary-50\/80, .bg-secondary-50\/90):not([class*="dark:bg-"]):not(button:hover):not(:focus) {
   background-color: #0e1e24;
   color: #f1fafa;
 }
 
-.dark :where(.bg-white, .bg-white\/98, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50):not([class*="dark:bg-"]):not(.theme-toggle-thumb):not(:hover):not(:focus) {
+.dark :where(.bg-white, .bg-white\/98, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/70, .bg-white\/60, .bg-white\/50):not([class*="dark:bg-"]):not(.theme-toggle-thumb):not(button:hover):not(:focus) {
   background-color: #152b31;
   color: #f1fafa;
 }
 
-.dark :where(.bg-secondary-100, .bg-secondary-100\/60, .bg-secondary-100\/70, .bg-secondary-100\/80):not([class*="dark:bg-"]):not(:hover):not(:disabled) {
+.dark :where(.bg-secondary-100, .bg-secondary-100\/60, .bg-secondary-100\/70, .bg-secondary-100\/80):not([class*="dark:bg-"]):not(button:hover):not(:disabled) {
   background-color: #33636B;
 }
 
-.dark :where(.bg-secondary-200, .bg-secondary-200\/60, .bg-secondary-200\/70, .bg-secondary-200\/80):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-secondary-200, .bg-secondary-200\/60, .bg-secondary-200\/70, .bg-secondary-200\/80):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #387882;
 }
 
-.dark :where(.bg-secondary-900):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-secondary-900):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #1b363d;
 }
 
-.dark :where(.bg-secondary-950):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-secondary-950):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #1F383F;
 }
 
-.dark :where(.bg-primary-50, .bg-primary-50\/20, .bg-primary-50\/30, .bg-primary-50\/40, .bg-primary-50\/50, .bg-primary-50\/60, .bg-primary-50\/80):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-primary-50, .bg-primary-50\/20, .bg-primary-50\/30, .bg-primary-50\/40, .bg-primary-50\/50, .bg-primary-50\/60, .bg-primary-50\/80):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #33280f;
 }
 
-.dark :where(.bg-primary-100, .bg-primary-100\/80, .bg-primary-100\/90):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-primary-100, .bg-primary-100\/80, .bg-primary-100\/90):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #4b3a12;
 }
 
-.dark :where(.bg-primary-200):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-primary-200):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #3f3112;
 }
 
 /* Fallback hover/focus/disabled surface overrides when no dark:hover:bg-* or dark:focus:bg-* is present */
-.dark :where(.hover\:bg-white, .hover\:bg-white\/60, .hover\:bg-white\/80, .hover\:bg-white\/90):not([class*="dark:hover:bg-"]):hover,
+.dark :where(button.hover\:bg-white, button.hover\:bg-white\/60, button.hover\:bg-white\/80, button.hover\:bg-white\/90):not([class*="dark:hover:bg-"]):hover,
 .dark :where(.focus\:bg-white):not([class*="dark:focus:bg-"]):focus,
 .dark :where(.focus-within\:bg-white):not([class*="dark:focus-within:bg-"]):focus-within {
   background-color: #1f4148;
 }
 
-.dark :where(.hover\:bg-secondary-50, .hover\:bg-secondary-50\/90, .hover\:bg-secondary-100, .hover\:bg-secondary-100\/70):not([class*="dark:hover:bg-"]):hover {
+.dark :where(button.hover\:bg-secondary-50, button.hover\:bg-secondary-50\/90, button.hover\:bg-secondary-100, button.hover\:bg-secondary-100\/70):not([class*="dark:hover:bg-"]):hover {
   background-color: #24464d;
 }
 
-.dark :where(.hover\:bg-secondary-200, .hover\:bg-secondary-300):not([class*="dark:hover:bg-"]):hover {
+.dark :where(button.hover\:bg-secondary-200, button.hover\:bg-secondary-300):not([class*="dark:hover:bg-"]):hover {
   background-color: #30535a;
 }
 
-.dark :where(.hover\:bg-primary-50, .hover\:bg-primary-50\/30, .hover\:bg-primary-100, .hover\:bg-primary-200):not([class*="dark:hover:bg-"]):hover {
+.dark :where(button.hover\:bg-primary-50, button.hover\:bg-primary-50\/30, button.hover\:bg-primary-100, button.hover\:bg-primary-200):not([class*="dark:hover:bg-"]):hover {
   background-color: #4b3a12;
 }
 
@@ -310,56 +353,56 @@ button, input, textarea, select, optgroup {
 }
 
 /* Neutral & semantic tinted backgrounds (explicit classes, avoiding /10, /15, /20 glows) */
-.dark :where(.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/75, .bg-slate-50\/80, .bg-slate-100, .bg-slate-100\/80, .bg-slate-200, .bg-slate-200\/70, .bg-slate-200\/80):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/75, .bg-slate-50\/80, .bg-slate-100, .bg-slate-100\/80, .bg-slate-200, .bg-slate-200\/70, .bg-slate-200\/80):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #1b363d;
 }
 
-.dark :where(.hover\:bg-slate-50, .hover\:bg-slate-50\/80, .hover\:bg-slate-100, .hover\:bg-slate-100\/80, .hover\:bg-slate-200, .hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
+.dark :where(button.hover\:bg-slate-50, button.hover\:bg-slate-50\/80, button.hover\:bg-slate-100, button.hover\:bg-slate-100\/80, button.hover\:bg-slate-200, button.hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
   background-color: #2c4e57;
 }
 
-.dark :where(.bg-red-50, .bg-red-50\/30, .bg-red-100, .bg-rose-50, .bg-rose-100):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-red-50, .bg-red-50\/30, .bg-red-100, .bg-rose-50, .bg-rose-100):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #42272d;
 }
 
-.dark :where(.bg-green-50, .bg-green-100, .bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100, .bg-cyan-50, .bg-cyan-100):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-green-50, .bg-green-100, .bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100, .bg-cyan-50, .bg-cyan-100):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #163830;
 }
 
-.dark :where(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, .bg-sky-50, .bg-sky-100):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, .bg-sky-50, .bg-sky-100):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #1b363d;
 }
 
-.dark :where(.bg-amber-50, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-100, .bg-yellow-50, .bg-yellow-100, .bg-orange-50, .bg-orange-100):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-amber-50, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-100, .bg-yellow-50, .bg-yellow-100, .bg-orange-50, .bg-orange-100):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #3d311a;
 }
 
-.dark :where(.bg-purple-50, .bg-purple-50\/60, .bg-purple-100, .bg-violet-50, .bg-violet-100):not([class*="dark:bg-"]):not(:hover) {
+.dark :where(.bg-purple-50, .bg-purple-50\/60, .bg-purple-100, .bg-violet-50, .bg-violet-100):not([class*="dark:bg-"]):not(button:hover) {
   background-color: #312547;
 }
 
 /* Text color fallbacks (strictly avoiding elements with dark:text-* or bright amber/primary buttons) */
-.dark :where(.text-secondary-950):not([class*="dark:text-"]):not(.bg-primary-500):not(.bg-primary-400):not(.bg-primary-300):not(.bg-amber-500):not(.bg-amber-400):not(:hover) {
+.dark :where(.text-secondary-950):not([class*="dark:text-"]):not(.bg-primary-500):not(.bg-primary-400):not(.bg-primary-300):not(.bg-amber-500):not(.bg-amber-400):not(button:hover) {
   color: #f1fafa;
 }
 
-.dark :where(.text-secondary-900, .text-secondary-800, .text-secondary-700, .text-secondary-600):not([class*="dark:text-"]):not(:hover) {
+.dark :where(.text-secondary-900, .text-secondary-800, .text-secondary-700, .text-secondary-600):not([class*="dark:text-"]):not(button:hover) {
   color: #c2dee1;
 }
 
-.dark :where(.text-secondary-500, .text-secondary-400):not([class*="dark:text-"]):not(:hover) {
+.dark :where(.text-secondary-500, .text-secondary-400):not([class*="dark:text-"]):not(button:hover) {
   color: #8fb9be;
 }
 
-.dark :where(.text-primary-600, .text-primary-700, .text-primary-800, .text-primary-900, .text-primary-950):not([class*="dark:text-"]):not(:hover) {
+.dark :where(.text-primary-600, .text-primary-700, .text-primary-800, .text-primary-900, .text-primary-950):not([class*="dark:text-"]):not(button:hover) {
   color: #ffd647;
 }
 
-.dark :where(.text-gray-900, .text-gray-800, .text-slate-950, .text-slate-900, .text-slate-800):not([class*="dark:text-"]):not(.bg-primary-500):not(.bg-primary-400):not(.bg-amber-500):not(.bg-amber-400):not(:hover) {
+.dark :where(.text-gray-900, .text-gray-800, .text-slate-950, .text-slate-900, .text-slate-800):not([class*="dark:text-"]):not(.bg-primary-500):not(.bg-primary-400):not(.bg-amber-500):not(.bg-amber-400):not(button:hover) {
   color: #f1f5f9;
 }
 
-.dark :where(.text-gray-700, .text-gray-600, .text-gray-500, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400):not([class*="dark:text-"]):not(:hover) {
+.dark :where(.text-gray-700, .text-gray-600, .text-gray-500, .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400):not([class*="dark:text-"]):not(button:hover) {
   color: #cbd5e1;
 }
 
@@ -387,8 +430,8 @@ button, input, textarea, select, optgroup {
 .dark .bg-primary-500.text-secondary-950,
 .dark .bg-primary-400.text-secondary-950,
 .dark .bg-primary-300.text-secondary-950,
-.dark [class*="hover:bg-primary-500"][class*="hover:text-secondary-950"]:hover,
-.dark .group:hover [class*="group-hover:bg-primary-500"][class*="group-hover:text-secondary-950"] {
+.dark button[class*="hover:bg-primary-500"][class*="hover:text-secondary-950"]:hover,
+.dark button.group:hover [class*="group-hover:bg-primary-500"][class*="group-hover:text-secondary-950"] {
   color: #1f383f !important;
 }
 
@@ -495,14 +538,14 @@ button, input, textarea, select, optgroup {
   background-color: var(--secondary-950);
 }
 
-.dark .admin-panel :where(.hover\:bg-white, .hover\:bg-white\/60, .hover\:bg-white\/80, .hover\:bg-white\/90):not([class*="dark:hover:bg-"]):hover,
+.dark .admin-panel :where(button.hover\:bg-white, button.hover\:bg-white\/60, button.hover\:bg-white\/80, button.hover\:bg-white\/90):not([class*="dark:hover:bg-"]):hover,
 .dark .admin-panel :where(.focus\:bg-white):not([class*="dark:focus:bg-"]):focus,
 .dark .admin-panel :where(.focus-within\:bg-white):not([class*="dark:focus-within:bg-"]):focus-within {
   background-color: var(--surface-elevated);
 }
 
-.dark .admin-panel :where(.hover\:bg-secondary-50, .hover\:bg-secondary-50\/90, .hover\:bg-secondary-100, .hover\:bg-secondary-100\/70):not([class*="dark:hover:bg-"]):hover,
-.dark .admin-panel :where(.hover\:bg-slate-50, .hover\:bg-slate-50\/80, .hover\:bg-slate-100, .hover\:bg-slate-100\/80, .hover\:bg-slate-200, .hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
+.dark .admin-panel :where(button.hover\:bg-secondary-50, button.hover\:bg-secondary-50\/90, button.hover\:bg-secondary-100, button.hover\:bg-secondary-100\/70):not([class*="dark:hover:bg-"]):hover,
+.dark .admin-panel :where(button.hover\:bg-slate-50, button.hover\:bg-slate-50\/80, button.hover\:bg-slate-100, button.hover\:bg-slate-100\/80, button.hover\:bg-slate-200, button.hover\:bg-slate-200\/60):not([class*="dark:hover:bg-"]):hover {
   background-color: var(--surface-elevated);
 }
 
@@ -531,11 +574,11 @@ button, input, textarea, select, optgroup {
   border-color: var(--border) !important;
 }
 
-.dark .admin-panel [class*="hover:border-"]:hover {
+.dark .admin-panel button[class*="hover:border-"]:hover {
   border-color: var(--border) !important;
 }
 
-.dark .admin-panel .admin-dashboard [class*="hover:border-"]:hover {
+.dark .admin-panel .admin-dashboard button[class*="hover:border-"]:hover {
   border-color: #363636 !important;
 }
 
@@ -561,8 +604,8 @@ button, input, textarea, select, optgroup {
 .dark .admin-panel .bg-primary-500.text-secondary-950,
 .dark .admin-panel .bg-primary-400.text-secondary-950,
 .dark .admin-panel .bg-primary-300.text-secondary-950,
-.dark .admin-panel [class*="hover:bg-primary-500"][class*="hover:text-secondary-950"]:hover,
-.dark .admin-panel .group:hover [class*="group-hover:bg-primary-500"][class*="group-hover:text-secondary-950"] {
+.dark .admin-panel button[class*="hover:bg-primary-500"][class*="hover:text-secondary-950"]:hover,
+.dark .admin-panel button.group:hover [class*="group-hover:bg-primary-500"][class*="group-hover:text-secondary-950"] {
   color: #050505 !important;
 }
 
@@ -570,6 +613,49 @@ button, input, textarea, select, optgroup {
 .dark .admin-panel .bg-amber-400.text-slate-950,
 .dark .admin-panel .bg-\[\#FBA102\].text-slate-950 {
   color: #050505 !important;
+}
+
+.dark .admin-panel :where(.bg-primary-50, .bg-primary-50\/20, .bg-primary-50\/30, .bg-primary-50\/40, .bg-primary-50\/50, .bg-primary-50\/60, .bg-primary-50\/80):not([class*="dark:bg-"]) {
+  background-color: #102a2e;
+}
+
+.dark .admin-panel :where(.bg-primary-100, .bg-primary-100\/80, .bg-primary-100\/90):not([class*="dark:bg-"]) {
+  background-color: #15383c;
+}
+
+.dark .admin-panel :where(.bg-primary-200):not([class*="dark:bg-"]) {
+  background-color: #1a454a;
+}
+
+.dark .admin-panel :where(.text-primary-600, .text-primary-700, .text-primary-800, .text-primary-900, .text-primary-950):not([class*="dark:text-"]) {
+  color: var(--primary-400);
+}
+
+.dark .admin-panel button[class~="bg-amber-500"],
+.dark .admin-panel a[class~="bg-amber-500"] {
+  background-color: var(--primary-500) !important;
+  color: #050505 !important;
+}
+
+.dark .admin-panel button[class~="hover:bg-amber-400"]:hover,
+.dark .admin-panel a[class~="hover:bg-amber-400"]:hover {
+  background-color: var(--primary-400) !important;
+}
+
+.dark .admin-panel button[class~="hover:bg-amber-600"]:hover,
+.dark .admin-panel a[class~="hover:bg-amber-600"]:hover {
+  background-color: var(--primary-600) !important;
+}
+
+.dark .admin-panel button[class*="from-amber-500"],
+.dark .admin-panel a[class*="from-amber-500"] {
+  background-image: linear-gradient(to right, var(--primary-500), var(--primary-400)) !important;
+  color: #050505 !important;
+}
+
+.dark .admin-panel button[class*="hover:from-amber-400"]:hover,
+.dark .admin-panel a[class*="hover:from-amber-400"]:hover {
+  background-image: linear-gradient(to right, var(--primary-400), var(--primary-300)) !important;
 }
 
 .dark .theme-toggle-thumb .text-secondary-800 {
@@ -618,16 +704,8 @@ button, input, textarea, select, optgroup {
   border-radius: 9999px;
 }
 
-.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #419299;
-}
-
 .dark .admin-panel .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #292929;
-}
-
-.dark .admin-panel .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #3A3A3A;
 }
 
 .dark .packages-heading,

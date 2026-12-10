@@ -92,7 +92,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(() => {
               const savedTheme = localStorage.getItem("mountijentour-theme") || localStorage.getItem("ijentour-theme");
-              const theme = savedTheme === "dark" ? "dark" : "light";
+              const pathname = window.location.pathname;
+              const isPublicSubpage = pathname !== "/" && !pathname.startsWith("/admin");
+              const defaultTheme = isPublicSubpage ? "dark" : "light";
+              const theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : defaultTheme;
+              document.documentElement.classList.toggle("public-subpage", isPublicSubpage);
               document.documentElement.classList.toggle("dark", theme === "dark");
               document.documentElement.style.colorScheme = theme;
             })();`,
